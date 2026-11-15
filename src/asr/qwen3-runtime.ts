@@ -8,7 +8,7 @@ import { spawn, spawnSync, type ChildProcess, type ChildProcessWithoutNullStream
 import { access, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import { QWEN3_MODELS, DEFAULT_QWEN3_MODEL, QWEN3_DEFAULT_TTL_MINUTES, validQwen3TTL, type Qwen3ModelId } from '../settings/recognition.js'
@@ -20,10 +20,24 @@ export function validQwen3Model(id: string): id is Qwen3ModelId {
   return (QWEN3_MODELS as readonly string[]).includes(id)
 }
 
-export function qwenCacheRoot(platform: NodeJS.Platform = process.platform, home = homedir()): string {
-  return platform === 'darwin'
-    ? join(home, 'Library', 'Caches', 'dsh-ears', 'qwen3')
-    : join(home, '.cache', 'dsh-ears', 'qwen3')
+/** Plugin-owned data root, resolved against the Host's own home directory. */
+export const QWEN3_DATA_SEGMENTS = ['plugin', 'data', 'ears'] as const
+
+/**
+ * Fallback data root for a runtime built without a Host Context.
+ * Mirrors the Host's home resolution: `$DSH_HOME`, then `~/.dsh`.
+ */
+export function qwenCacheRoot(home = homedir(), env: Record<string, string | undefined> = process.env): string {
+  const configured = env.DSH_HOME?.trim()
+  return join(configured ? resolve(configured) : join(home, '.dsh'), ...QWEN3_DATA_SEGMENTS)
+}
+
+/**
+ * Prefer the Host-provided home resolver so plugin data follows a configured
+ * harness home; the local fallback keeps isolated runtimes on the same path.
+ */
+export function qwenDataRoot(resolveHome?: (...segments: string[]) => string): string {
+  return resolveHome === undefined ? qwenCacheRoot() : resolveHome(...QWEN3_DATA_SEGMENTS)
 }
 
 export function qwenModelPath(id: Qwen3ModelId, root = qwenCacheRoot()): string {

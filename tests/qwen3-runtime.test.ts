@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { join } from 'node:path'
 import {
-  Qwen3Runtime, qwenCacheRoot, qwenModelPath, validQwen3Model, validQwen3TTL
+  Qwen3Runtime, qwenCacheRoot, qwenDataRoot, qwenModelPath, validQwen3Model, validQwen3TTL
 } from '../src/asr/qwen3-runtime.js'
 
 describe('managed Qwen3-ASR', () => {
@@ -12,8 +12,12 @@ describe('managed Qwen3-ASR', () => {
     expect(qwenModelPath('1.7b-8bit', '/cache')).toBe(join('/cache', 'models', '1.7b-8bit'))
   })
 
-  it('uses a private cache and a bounded idle TTL', () => {
-    expect(qwenCacheRoot('darwin', '/home/test')).toBe(join('/home/test', 'Library', 'Caches', 'dsh-ears', 'qwen3'))
+  it('stores weights in the plugin data root and bounds the idle TTL', () => {
+    expect(qwenCacheRoot('/home/test', {})).toBe(join('/home/test', '.dsh', 'plugin', 'data', 'ears'))
+    expect(qwenCacheRoot('/home/test', { DSH_HOME: ' /configured/dsh ' })).toBe(join('/configured/dsh', 'plugin', 'data', 'ears'))
+    expect(qwenCacheRoot('/home/test', { DSH_HOME: '   ' })).toBe(join('/home/test', '.dsh', 'plugin', 'data', 'ears'))
+    // The Host resolver wins, so a configured harness home carries over.
+    expect(qwenDataRoot((...segments) => join('/resolved', ...segments))).toBe(join('/resolved', 'plugin', 'data', 'ears'))
     expect(validQwen3TTL(60)).toBe(true)
     expect(validQwen3TTL(1)).toBe(true)
     expect(validQwen3TTL(1440)).toBe(true)

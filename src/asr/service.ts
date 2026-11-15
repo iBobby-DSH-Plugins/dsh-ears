@@ -3,7 +3,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { remoteErrorOf, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type { SettingsForms } from '@deepseek-ai/dsh-settings'
 import { DEFAULT_EARS_SETTINGS, repairInvalidEarsSettings, validateEarsSettings, type EarsSettings } from '../config.js'
-import { Qwen3Runtime, Qwen3RealtimeAsrSession } from './qwen3-runtime.js'
+import { Qwen3Runtime, Qwen3RealtimeAsrSession, qwenDataRoot } from './qwen3-runtime.js'
 import { remoteTextFailure, remoteTextSuccess, type EarsSettingsPatch, type EarsSettingsView, type RemoteTextResult, type AboutInfo, type Qwen3ModelState } from '../remote-contract.js'
 import { applyFlatSettingsPatchWithSettings, flatSettingsPatchToStoredPatch, flattenOverriddenSettings, flattenStoredSettings, unflattenEarsSettings } from '../settings-store.js'
 import { findEarsSettingsForm, readEarsSettingsRaw, replaceEarsSettingsSection, updateEarsSettingsPatch } from '../settings/host-settings.js'
@@ -23,10 +23,14 @@ type RealtimeSessionEntry = {
 }
 
 export class QwenService extends TypertRemoteService {
-  private readonly qwen3 = new Qwen3Runtime()
+  private readonly qwen3: Qwen3Runtime
   private readonly realtimeSessions = new Map<string, RealtimeSessionEntry>()
   constructor(ctx: Context) {
     super(ctx, 'dshEarsQwen', { namespace: 'dshEars' })
+    // The Host resolves its own home (configured override or $DSH_HOME); reuse it so
+    // downloaded weights stay with the rest of this plugin's data.
+    const resolveHome = ctx.get('dshHomePath') as ((...segments: string[]) => string) | undefined
+    this.qwen3 = new Qwen3Runtime(qwenDataRoot(typeof resolveHome === 'function' ? resolveHome : undefined))
     ctx.effect(() => () => {
       this.qwen3.dispose()
       for (const entry of this.realtimeSessions.values()) { clearTimeout(entry.timer); entry.session.close() }
