@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        English is preferred. Check [open work](https://github.com/iBobbyTS/dsh-ears/blob/master/docs/roadmap.md) and the [decision index](https://github.com/iBobbyTS/dsh-ears/blob/master/docs/decisions.md) first.
+        English is preferred. Check [open work](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/roadmap.md) and the [decision index](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/decisions.md) first.
 
         Current scope is local Qwen3-ASR MLX dictation. Describe any proposed scope change explicitly.
 

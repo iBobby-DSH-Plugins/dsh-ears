@@ -10,7 +10,7 @@ body:
         English is preferred. Chinese is fine for product reports.
 
         Do not paste API keys, recordings, transcripts, private endpoints, or personal paths.
-        Report those privately via [Security](https://github.com/iBobbyTS/dsh-ears/blob/master/SECURITY.md).
+        Report those privately via [Security](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/SECURITY.md).
 
   - type: textarea
     id: result

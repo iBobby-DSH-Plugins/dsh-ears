@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-These ADRs preserve upstream design and release history. The status index records supersession and applicability; an accepted historical decision does not automatically become a requirement for this fork. Current development requirements belong to [AGENTS](https://github.com/iBobbyTS/dsh-ears/blob/master/AGENTS.md), with current behavior and checks in the owners linked there. Historical ADR bodies remain unchanged.
+These ADRs preserve upstream design and release history. The status index records supersession and applicability; an accepted historical decision does not automatically become a requirement for this fork. Current development requirements belong to [AGENTS](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/AGENTS.md), with current behavior and checks in the owners linked there. Historical ADR bodies remain unchanged.
 
 ## Status index
 
@@ -21,7 +21,7 @@ These ADRs preserve upstream design and release history. The status index record
 | D-013 | Remote invocation scope | Accepted |
 | D-014 | Final ASR backends | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-015 | Emotion deferred | Accepted |
-| D-016 | License and repository | Historical upstream identity. MIT and attribution remain; current fork is `iBobbyTS/dsh-ears`. |
+| D-016 | License and repository | Historical upstream identity. MIT and attribution remain; current fork is `iBobby-DSH-Plugins/dsh-ears`. |
 | D-017 | Dedicated settings page | Accepted (live) |
 | D-018 | Recording-settings snapshot | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-019 | Whisper cache integrity | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |

@@ -25,8 +25,8 @@ describe('installed about info', () => {
   })
 
   it('normalizes a git repository URL into a GitHub slug', () => {
-    expect(repositoryUrlFromPackage({ url: 'git+https://github.com/iBobbyTS/dsh-ears.git' })).toBe(PLUGIN_REPOSITORY_URL)
-    expect(repositorySlugFromUrl(PLUGIN_REPOSITORY_URL)).toBe('@iBobbyTS/dsh-ears')
+    expect(repositoryUrlFromPackage({ url: 'git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git' })).toBe(PLUGIN_REPOSITORY_URL)
+    expect(repositorySlugFromUrl(PLUGIN_REPOSITORY_URL)).toBe('@iBobby-DSH-Plugins/dsh-ears')
   })
 
   it('falls back when a package.json field is missing', async () => {

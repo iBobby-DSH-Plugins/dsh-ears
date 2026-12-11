@@ -5,9 +5,9 @@
   "icon": "./assets/icon.svg",
   "license": "MIT",
   "author": "JUNZE",
-  "homepage": "https://github.com/iBobbyTS/dsh-ears#readme",
+  "homepage": "https://github.com/iBobby-DSH-Plugins/dsh-ears#readme",
   "bugs": {
-    "url": "https://github.com/iBobbyTS/dsh-ears/issues"
+    "url": "https://github.com/iBobby-DSH-Plugins/dsh-ears/issues"
   },
   "keywords": [
     "dsh",
@@ -21,7 +21,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iBobbyTS/dsh-ears.git"
+    "url": "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
   },
   "type": "module",
   "engines": {

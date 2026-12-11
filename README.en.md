@@ -19,13 +19,13 @@ Requires Apple Silicon macOS, discoverable Python 3.10+, and DSH's supported Nod
 Desktop: open DeepSeek Harness once to initialize its application-owned profile, then fully quit it. Use the application's installed CLI:
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/iBobbyTS/dsh-ears.git"
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
 Web:
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/iBobbyTS/dsh-ears.git"
+dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
 For a fixed candidate, append `#<commit>` to the Git URL, or replace the URL with the absolute path of its verified `dsh-ears-0.4.3.tgz`. Use a fork commit containing the checked `lib/` artifacts. Restart the Host and refresh the Client after installation.

@@ -21,13 +21,13 @@
 Desktop：先打开一次 DeepSeek Harness，让应用初始化自己的 profile，然后完全退出应用。使用应用安装的 CLI：
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/iBobbyTS/dsh-ears.git"
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
 Web：
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/iBobbyTS/dsh-ears.git"
+dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
 固定候选可在 Git URL 后加 `#<commit>`，也可把 URL 换成已验证 `dsh-ears-0.4.3.tgz` 的绝对路径。应选择包含已检查 `lib/` 产物的 fork 提交。安装后重启 Host 并刷新 Client。
