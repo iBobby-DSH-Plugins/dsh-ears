@@ -4,6 +4,8 @@
 
 dsh-ears handles microphone audio and transcripts for local Qwen3-ASR MLX. The Client sends bounded ordered mono 16 kHz PCM16 chunks to the DSH Host, which owns the isolated Python/MLX environment and model cache. Inference uses private worker stdio with no listening server. Audio and transcripts are not intentionally logged or persisted by the plugin. The draft remains editable and requires manual send.
 
+The native Qwen provider accepts a complete bounded WAV through DSH. DSH can independently select other providers, including cloud services. Select Qwen3-ASR MLX explicitly to keep native dictation local. The live waveform control always uses the local worker.
+
 Explicit setup downloads pinned dependencies and allowlisted weights. Inference does not use a cloud ASR provider or LLM. No API key or credential configuration is part of this plugin. Never put secrets, user audio, transcripts, or private logs into source, fixtures, or reports.
 
 ## Host safety

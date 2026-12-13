@@ -131,6 +131,7 @@
     "vitest": "5.0.4",
     "@deepseek-ai/dsh-client-store": "0.3.0-rc.1",
     "zustand": "4.5.7",
-    "immer": "10.1.1"
+    "immer": "10.1.1",
+    "@deepseek-ai/dsh-experimental-speech-to-text": "0.3.0-rc.1"
   }
 }

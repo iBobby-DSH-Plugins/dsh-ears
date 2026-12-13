@@ -100,12 +100,12 @@ describe('RealtimeAudioCaptureSession', () => {
     session.start(async (chunk) => {
       chunks.push(chunk)
     })
-    emitAudio(context, [1, -1])
+    emitAudio(context, [1, -1, 2, -2, NaN, Infinity, -Infinity, 0.5])
 
     await session.stop()
 
     expect(chunks).toHaveLength(1)
-    expect(decodePcm16(chunks[0]!)).toEqual([32_767, -32_768])
+    expect(decodePcm16(chunks[0]!)).toEqual([32_767, -32_768, 32_767, -32_768, 0, 0, 0, 16384])
     expect(stream.track.stop).toHaveBeenCalledOnce()
     expect(context.resume).toHaveBeenCalledOnce()
     expect(context.close).toHaveBeenCalledOnce()

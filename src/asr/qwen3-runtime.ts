@@ -87,6 +87,16 @@ export class Qwen3Runtime {
   private downloadPhase: Qwen3ModelState['phase'] = 'idle'
   private downloadError: string | null = null
   private disposed = false
+  private readonly listeners = new Set<() => void>()
+
+  onChange(listener: () => void): () => void {
+    this.listeners.add(listener)
+    return () => { this.listeners.delete(listener) }
+  }
+
+  changed(): void {
+    for (const listener of this.listeners) listener()
+  }
 
   constructor(root = qwenCacheRoot()) {
     this.root = root
@@ -94,7 +104,7 @@ export class Qwen3Runtime {
     this.script = fileURLToPath(new URL('../python/qwen3_worker.py', import.meta.url))
   }
 
-  async state(model: string, ttlMinutes = QWEN3_DEFAULT_TTL_MINUTES): Promise<Qwen3ModelState> {
+  async state(model: string, ttlMinutes = this.ttlMinutes): Promise<Qwen3ModelState> {
     if (!validQwen3Model(model)) throw new Error('Unknown local Qwen3-ASR model')
     this.setTTL(ttlMinutes)
     const target = qwenModelPath(model, this.root)
@@ -119,12 +129,15 @@ export class Qwen3Runtime {
     if (!validQwen3Model(model)) throw new Error('Unknown local Qwen3-ASR model')
     if (!platformSupported()) throw new Error('Qwen3-ASR MLX requires macOS Apple Silicon')
     if (this.disposed) throw new Error('Qwen3-ASR runtime is disposed')
+    const installed = await present(join(qwenModelPath(model, this.root), '.dsh-ears-ready')) && await present(this.python())
+    // Native preparation and the Ears settings page can race during disk inspection.
+    if (this.disposed) throw new Error('Qwen3-ASR runtime is disposed')
     if (this.active.size > 0) throw new Error('Stop Qwen3-ASR recording before installing model files')
     if (this.job) {
       if (this.job.model !== model) throw new Error('Another Qwen3-ASR model is downloading')
       return this.state(model)
     }
-    if (await present(join(qwenModelPath(model, this.root), '.dsh-ears-ready')) && await present(this.python())) return this.state(model)
+    if (installed) return this.state(model)
     this.downloadError = null
     const abort = new AbortController()
     const job: DownloadJob = { model, abort, promise: Promise.resolve() }
@@ -135,7 +148,9 @@ export class Qwen3Runtime {
       if (this.job === job) this.job = undefined
       this.downloadPhase = 'idle'
       this.downloadChild = undefined
+      this.changed()
     })
+    this.changed()
     return this.state(model)
   }
 
@@ -160,6 +175,7 @@ export class Qwen3Runtime {
     // Model id is allowlisted, so this only removes this plugin's own cache.
     await rm(qwenModelPath(model, this.root), { recursive: true, force: true })
     this.downloadError = null
+    this.changed()
     return this.state(model)
   }
 
@@ -215,6 +231,7 @@ export class Qwen3Runtime {
 
   dispose(): void {
     this.disposed = true
+    this.listeners.clear()
     this.job?.abort.abort()
     this.downloadChild?.kill('SIGTERM')
     this.unload()
@@ -252,6 +269,7 @@ export class Qwen3Runtime {
   private unload(): void {
     this.cancelIdle()
     this.workerModel = undefined
+    this.changed()
     this.startingModel = undefined
     this.active.clear()
     this.startupReject?.(new Error('Qwen3-ASR worker stopped'))
@@ -319,6 +337,7 @@ export class Qwen3Runtime {
           reject(error)
         } else {
           this.workerModel = model
+          this.changed()
           resolve()
         }
       }
@@ -331,10 +350,12 @@ export class Qwen3Runtime {
         this.stderrTail = (this.stderrTail + String(chunk)).slice(-500)
       })
       child.once('error', (error) => {
+        if (this.child !== child) return
         settle(error)
         this.failWorker(error)
       })
       child.once('exit', (code) => {
+        if (this.child !== child) return
         const error = new Error('Qwen3-ASR worker exited (' + String(code) + '): ' + this.stderrTail.slice(-200))
         settle(error)
         this.failWorker(error)
@@ -374,6 +395,7 @@ export class Qwen3Runtime {
     const live = this.child
     this.child = undefined
     this.workerModel = undefined
+    this.changed()
     this.active.clear()
     this.cancelIdle()
     for (const entry of this.pending.values()) {
@@ -418,6 +440,7 @@ export class Qwen3Runtime {
       'mlx-qwen3-asr==' + QWEN3_RUNTIME_VERSION], signal, 900_000)
     signal.throwIfAborted()
     this.downloadPhase = 'weights'
+    this.changed()
     const directory = qwenModelPath(model, this.root)
     await mkdir(directory, { recursive: true })
     await this.runStep(this.python(), [this.script, '--download', model, directory], signal, 3_600_000)

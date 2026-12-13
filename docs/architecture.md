@@ -8,7 +8,9 @@ The Host entry installs `QwenService` (`src/asr/service.ts`) under the `dshEarsQ
 
 The Python environment and allowlisted weights live in a plugin-owned data root under the Host-resolved harness home — `plugin/data/ears` (`venv/` plus `models/<model-id>/`) — so backup and disk cleanup follow the rest of the DSH profile. The root comes from the Host's own home resolver when one is provided, and otherwise falls back to `$DSH_HOME` or `~/.dsh`. A `.dsh-ears-ready` marker written after the last file keeps an interrupted download from counting as installed.
 
-The web Client contributes the Composer microphone, a conversation-scoped recognition bar, and the dedicated settings section. Desktop uses this same web contribution. The microphone captures mono 16 kHz PCM16, starts capture while local model startup is pending, and queues ordered chunks behind readiness. Stopping drains queued audio before finalization. Cancellation releases capture and any late-created Host session. The recording limit includes startup time.
+When DSH mounts speechToText, the Host registers qwen3-asr-mlx as a host-local provider. Native dictation owns recording, provider selection, cancellation and draft insertion. The provider validates the canonical mono WAV using the pinned DSH validator and feeds its PCM payload to the shared worker in chunks of at most one second. Runtime changes invalidate preparation snapshots. Registration performs no installation or preload.
+
+The web Client contributes the Composer waveform button, a conversation-scoped recognition bar, and the dedicated settings section. Desktop uses this same web contribution. Live input captures mono 16 kHz PCM16, starts capture while local model startup is pending, and queues ordered chunks behind readiness. Stopping drains queued audio before finalization. Cancellation releases capture and any late-created Host session. The recording limit includes startup time.
 
 `VoiceDraftWriter` uses the Host editor insertion and replacement contract to own a span. Each full Qwen hypothesis may shorten through Prefix Rollback. The user reviews the editable result and sends it manually; the plugin never sends. Tooltips render through the shared portal. Actual renderer/editor and microphone evidence remains separate from component and source-contract evidence.
 
@@ -20,7 +22,7 @@ The Config schema uses loose volatile leaves so field saves apply live without r
 
 ## Remote contract
 
-`src/remote-definitions.ts` is the descriptor owner shared by Host Typert and Client Remote. Three settings/About calls, six Qwen management calls, and four realtime calls use strict zod codecs with factories. `startRealtime` reads retained model/TTL/prompt; `sendRealtimeAudio` accepts bounded base64 PCM16, `finishRealtime` returns a structured text success/error, and `cancelRealtime` closes the session. No backend selector, batch transcription, model route discovery, credentials, or polishing methods remain.
+`src/remote-definitions.ts` is the descriptor owner shared by Host Typert and Client Remote. Three settings/About calls, six Qwen management calls, and four realtime calls use strict zod codecs with factories. `startRealtime` reads retained model/TTL/prompt; `sendRealtimeAudio` accepts bounded base64 PCM16, `finishRealtime` returns a structured text success/error, and `cancelRealtime` closes the session. Complete recordings use the native speech service exclusively. The Ears Remote carries only live audio and management calls.
 
 ## Delivery and evidence
 

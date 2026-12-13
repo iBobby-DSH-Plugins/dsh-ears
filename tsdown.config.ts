@@ -12,6 +12,8 @@ export default defineConfig([
     outDir: 'lib',
     format: 'esm',
     platform: 'node',
+    // Keep the bundled WAV validator relative to the project in linked build fixtures.
+    inputOptions: { resolve: { symlinks: false } },
     target: 'node22',
     dts: false,
     clean: false,

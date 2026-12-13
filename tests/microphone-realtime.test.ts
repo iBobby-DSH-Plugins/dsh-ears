@@ -678,3 +678,22 @@ describe('Qwen recording text ownership', () => {
   })
 
 })
+
+it('rolls back shorter and empty hypotheses, then replaces only live text on finalization', async () => {
+  const app = setup('Keep: ')
+  app.render().props.onClick()
+  app.startup.resolve({ ok: true, value: { sessionId: 'revision' } })
+  await settle()
+  const send = app.capture.start.mock.calls[0]![0]
+  for (const text of ['实时输入测试', '实时', '', '识别新内容', '识别']) {
+    app.remote.sendRealtimeAudio.mockResolvedValueOnce({ ok: true, value: { text, final: false } })
+    await send('audio')
+    expect(app.draft()).toBe('Keep: ' + text)
+  }
+  app.render().props.onClick()
+  await settle()
+  expect(app.draft()).toBe('Keep: speech')
+  await send('late audio')
+  expect(app.draft()).toBe('Keep: speech')
+  app.unmount()
+})

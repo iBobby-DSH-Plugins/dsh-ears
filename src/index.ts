@@ -18,8 +18,4 @@ export async function apply(ctx: Context): Promise<void> {
   ctx.effect(() => disposePresentation, 'dsh-ears settings presentation')
 
   await ctx.plugin(QwenService)
-
-  ctx.effect(() => {
-    return () => undefined
-  }, 'dsh-ears lifecycle')
 }

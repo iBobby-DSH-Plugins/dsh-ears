@@ -1,5 +1,4 @@
 import { AudioLevelMonitor, VOICE_AUDIO_CONSTRAINTS } from '../asr/audio-level.js'
-import { audioToPcm16Wav } from '../asr/pcm-wav.js'
 
 const TARGET_SAMPLE_RATE = 16_000
 const BUFFER_SIZE = 1024
@@ -160,18 +159,19 @@ function resampleToPcm16(samples: Float32Array, sampleRate: number, phase: numbe
   const outputSamples = Math.floor(exactOutputSamples + roundingTolerance)
   const nextPhase = Math.max(0, exactOutputSamples - outputSamples)
   if (outputSamples === 0) return { pcm: new Uint8Array(), phase: nextPhase }
-  const floatSamples = new Float32Array(outputSamples)
+  const pcm = new Uint8Array(outputSamples * 2)
+  const view = new DataView(pcm.buffer)
   for (let index = 0; index < outputSamples; index += 1) {
     const position = index * (samples.length - 1) / Math.max(1, outputSamples - 1)
     const lower = Math.floor(position)
     const upper = Math.min(samples.length - 1, lower + 1)
     const fraction = position - lower
-    floatSamples[index] = (samples[lower] ?? 0) + ((samples[upper] ?? 0) - (samples[lower] ?? 0)) * fraction
+    const a = Number.isFinite(samples[lower]) ? samples[lower]! : 0
+    const b = Number.isFinite(samples[upper]) ? samples[upper]! : 0
+    const value = Math.max(-1, Math.min(1, a + (b - a) * fraction))
+    view.setInt16(index * 2, Math.round(value * (value < 0 ? 32768 : 32767)), true)
   }
-  return {
-    pcm: audioToPcm16Wav({ sampleRate: TARGET_SAMPLE_RATE, channelData: [floatSamples] }).subarray(44),
-    phase: nextPhase
-  }
+  return { pcm, phase: nextPhase }
 }
 
 async function deliverChunk(callback: (audioBase64: string) => Promise<void>, audioBase64: string): Promise<void> {

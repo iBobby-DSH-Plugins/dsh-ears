@@ -10,7 +10,7 @@ This is a fork of [WizisCool/dsh-ears](https://github.com/WizisCool/dsh-ears). I
 
 Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending.
 
-Microphone capture and local model inference remain untested on this release.
+Browser checks used simulated microphone input and local Qwen3-ASR MLX inference. Physical microphone testing remains pending.
 
 Requires Apple Silicon macOS, discoverable Python 3.10+, and DSH's supported Node runtime (`^24.22.3 || >=26.13.1`). DSH manages installation dependencies; the plugin ships prebuilt JavaScript and does not compile during installation. Model setup is separate and initially needs PyPI/Hugging Face access.
 
@@ -34,7 +34,9 @@ To update, repeat the same add command with this fork's URL or the desired new c
 
 ## Use
 
-In dsh-ears settings → Recognition, install the runtime/model and choose the model, context prompt and idle TTL. Start/stop with the Composer microphone or `Ctrl+Shift+Space`, review the draft and send manually. No separate API server is required; inference stays local.
+In dsh-ears settings → Recognition, install the runtime/model and choose the model, context prompt and idle TTL. Start/stop with the Composer waveform button or `Ctrl+Shift+Space`, review the draft and send manually. No separate API server is required; inference stays local.
+
+For dictation after recording, enable Voice Input in Plugins and explicitly select **Qwen3-ASR MLX**. The native microphone follows that selection. The waveform button always uses local streaming recognition.
 
 ## Documentation
 

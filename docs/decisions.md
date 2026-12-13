@@ -15,7 +15,7 @@ These ADRs preserve upstream design and release history. The status index record
 | D-007 | Deferred scope | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-008 | Language and public quality | Accepted. Public landing page is Chinese-first. |
 | D-009 | Release safety | Accepted. First public release authorized 2026-08-19. Later push/publish/visibility still need explicit approval. |
-| D-010 | Codex-style microphone | Accepted; revised by D-027. |
+| D-010 | Codex-style microphone | Revised by D-027. Native dictation owns the microphone and the waveform button starts live Qwen input. |
 | D-011 | Plugins-page card | **Superseded by D-017.** Live surface is `settings.section`. |
 | D-012 | Theme and composer order | Accepted |
 | D-013 | Remote invocation scope | Accepted |

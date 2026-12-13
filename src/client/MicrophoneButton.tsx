@@ -129,7 +129,16 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
   useEffect(() => {
     const button = buttonRef.current
     if (button === null) return
-    return observeComposerSubmission(button, inputActions, () => voiceSession.requestEnd())
+    const end = () => voiceSession.requestEnd()
+    const dispose = observeComposerSubmission(button, inputActions, end)
+    // InputBar hides the standard controls when native dictation takes over.
+    // End the live stream before another recording can update this draft.
+    const card = button.closest('[data-composer-card]')
+    const observer = typeof MutationObserver === 'undefined' ? undefined : new MutationObserver(() => {
+      if (recordingRef.current && button.closest('[hidden]')) end()
+    })
+    if (card) observer?.observe(card, { subtree: true, attributes: true, attributeFilter: ['hidden'] })
+    return () => { observer?.disconnect(); dispose() }
   }, [inputActions, voiceSession])
 
   useEffect(() => {
@@ -190,7 +199,7 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
   const busy = state === 'transcribing'
   if (!active && !busy && !isRealtimeAudioCaptureAvailable()) {
     return <Tooltip label={t('voiceUnavailableRecorder')} side="top" delayMs={200} portal>
-      <button ref={buttonRef} type="button" aria-label={t('voiceUnavailable')} aria-disabled="true" className={styles.button}><MicrophoneIcon /></button>
+      <button ref={buttonRef} type="button" aria-label={t('voiceUnavailable')} aria-disabled="true" className={styles.button}><RealtimeIcon /></button>
     </Tooltip>
   }
 
@@ -323,10 +332,11 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
         data-state={state}
         onPointerEnter={prewarmMicrophone}
         onPointerDown={prewarmMicrophone}
+        onMouseDown={event => event.preventDefault()}
         onFocus={prewarmMicrophone}
         onClick={toggle}
       >
-        <MicrophoneIcon />
+        <RealtimeIcon />
       </button>
     </Tooltip>
   )
@@ -355,22 +365,10 @@ function applyVoiceFailure(session: VoiceInputSession, error: unknown): void {
   session.setState('upstream-error', detail, detailCode, detailParams)
 }
 
-function MicrophoneIcon() {
+function RealtimeIcon() {
   return (
     <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M8 1.75a2.25 2.25 0 0 0-2.25 2.25v3.5a2.25 2.25 0 0 0 4.5 0V4A2.25 2.25 0 0 0 8 1.75Z"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12.25V14M5.5 14h5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.4"
-      />
+      <path d="M2 6v4m3-7v10M8 1.5v13M11 4v8m3-6v4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
     </svg>
   )
 }

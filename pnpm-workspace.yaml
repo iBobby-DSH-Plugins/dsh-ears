@@ -33,3 +33,4 @@ minimumReleaseAgeExclude:
   - '@deepseek-ai/dsh-error@0.3.0-rc.1'
   - '@deepseek-ai/dsh-native-command@0.3.0-rc.1'
   - '@deepseek-ai/cosmokit@1.10.0'
+  - '@deepseek-ai/dsh-experimental-speech-to-text@0.3.0-rc.1'

@@ -3,22 +3,16 @@ import type { Context } from '@deepseek-ai/cordis'
 import { remoteErrorOf, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type { SettingsForms } from '@deepseek-ai/dsh-settings'
 import { DEFAULT_EARS_SETTINGS, repairInvalidEarsSettings, validateEarsSettings, type EarsSettings } from '../config.js'
-import { Qwen3Runtime, Qwen3RealtimeAsrSession, qwenDataRoot } from './qwen3-runtime.js'
+import { qwenProvider, recognitionSession } from './speech-provider.js'
+import { Qwen3Runtime, type Qwen3RealtimeAsrSession, qwenDataRoot } from './qwen3-runtime.js'
 import { remoteTextFailure, remoteTextSuccess, type EarsSettingsPatch, type EarsSettingsView, type RemoteTextResult, type AboutInfo, type Qwen3ModelState } from '../remote-contract.js'
 import { applyFlatSettingsPatchWithSettings, flatSettingsPatchToStoredPatch, flattenOverriddenSettings, flattenStoredSettings, unflattenEarsSettings } from '../settings-store.js'
 import { findEarsSettingsForm, readEarsSettingsRaw, replaceEarsSettingsSection, updateEarsSettingsPatch } from '../settings/host-settings.js'
 import { readInstalledAboutInfo } from '../about.js'
 import { EARS_ERROR_CODES, EarsError, earsErrorCode, earsErrorParams, sanitizeEarsErrorParams, sanitizeEarsErrorText, type EarsErrorCode } from '../errors.js'
 const REALTIME_SESSION_IDLE_TIMEOUT_MS = 60_000
-interface GenericRealtimeAsrSession {
-  open(signal?: AbortSignal): Promise<void>
-  sendAudio(audio: Uint8Array, signal?: AbortSignal): Promise<{ text: string; final: boolean }>
-  finish(signal?: AbortSignal): Promise<string>
-  close(): void
-}
-
 type RealtimeSessionEntry = {
-  session: GenericRealtimeAsrSession
+  session: Qwen3RealtimeAsrSession
   timer: ReturnType<typeof setTimeout>
 }
 
@@ -31,6 +25,10 @@ export class QwenService extends TypertRemoteService {
     // downloaded weights stay with the rest of this plugin's data.
     const resolveHome = ctx.get('dshHomePath') as ((...segments: string[]) => string) | undefined
     this.qwen3 = new Qwen3Runtime(qwenDataRoot(typeof resolveHome === 'function' ? resolveHome : undefined))
+    ctx.inject(['speechToText'], scope => {
+      const provider = qwenProvider(this.qwen3, () => this.requireSettings())
+      scope.effect(() => scope.speechToText.register(provider), 'dsh-ears local dictation')
+    })
     ctx.effect(() => () => {
       this.qwen3.dispose()
       for (const entry of this.realtimeSessions.values()) { clearTimeout(entry.timer); entry.session.close() }
@@ -53,6 +51,7 @@ export class QwenService extends TypertRemoteService {
     validateEarsSettings(requested)
     if (current.repairedFields.length > 0) await replaceEarsSettingsSection(provider, next, current.revision)
     else await updateEarsSettingsPatch(provider, flatSettingsPatchToStoredPatch(patch), current.revision)
+    this.qwen3.changed()
     return this.getSettings()
   }
   async getQwenModelState(model: string): Promise<Qwen3ModelState> {
@@ -84,12 +83,12 @@ export class QwenService extends TypertRemoteService {
   }
 
   async startRealtime(signal: AbortSignal): Promise<{ sessionId: string }> {
-    let session: GenericRealtimeAsrSession | undefined
+    let session: Qwen3RealtimeAsrSession | undefined
     let registered = false
     try {
       signal.throwIfAborted()
       const settings = this.requireSettings()
-      session = new Qwen3RealtimeAsrSession(this.qwen3, settings.localQwenModel, settings.localQwenIdleTtlMinutes, settings.localQwenPrompt)
+      session = recognitionSession(this.qwen3, settings)
       await session.open(signal)
       signal.throwIfAborted()
       const sessionId = randomUUID()
@@ -144,7 +143,7 @@ export class QwenService extends TypertRemoteService {
     return { cancelled: true }
   }
 
-  private scheduleRealtimeSessionExpiry(sessionId: string, session: GenericRealtimeAsrSession): ReturnType<typeof setTimeout> {
+  private scheduleRealtimeSessionExpiry(sessionId: string, session: Qwen3RealtimeAsrSession): ReturnType<typeof setTimeout> {
     return setTimeout(() => {
       const entry = this.realtimeSessions.get(sessionId)
       if (entry?.session !== session) return
@@ -159,7 +158,7 @@ export class QwenService extends TypertRemoteService {
     entry.timer = this.scheduleRealtimeSessionExpiry(sessionId, entry.session)
   }
 
-  private removeRealtimeSession(sessionId: string, expectedSession?: GenericRealtimeAsrSession): void {
+  private removeRealtimeSession(sessionId: string, expectedSession?: Qwen3RealtimeAsrSession): void {
     const entry = this.realtimeSessions.get(sessionId)
     if (entry === undefined || (expectedSession !== undefined && entry.session !== expectedSession)) return
     clearTimeout(entry.timer)
