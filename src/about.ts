@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 export const PLUGIN_LICENSE = 'MIT'
 export const PLUGIN_REPOSITORY_URL = 'https://github.com/iBobby-DSH-Plugins/dsh-ears'
 export const PLUGIN_REPOSITORY_SLUG = '@iBobby-DSH-Plugins/dsh-ears'
-export const DSH_COMPATIBILITY = '>=0.2.2-rc.1'
+export const DSH_COMPATIBILITY = '0.3.0-rc.1'
 export type AboutInfo = {
   readonly repository: string
   readonly repositorySlug: string

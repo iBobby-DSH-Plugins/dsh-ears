@@ -14,7 +14,7 @@ updates:
         patterns:
           - '@deepseek-ai/*'
     ignore:
-      # engines declares ^22.19.0 || >=24.0.0; typings from newer Node lines
+      # engines declares ^24.22.3 || >=26.13.1; typings from newer Node lines
       # would let type checking admit APIs no supported runtime has. Minor and
       # patch updates keep tracking the 22.x line; move the ignore manually
       # when the supported range changes.

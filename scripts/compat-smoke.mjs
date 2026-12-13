@@ -9,17 +9,17 @@ import { fileURLToPath } from 'node:url'
 import { realpath } from 'node:fs/promises'
 import { verifyPackage } from './verify-package.mjs'
 
-export const VERIFIED_DSH_SMOKE_VERSIONS = Object.freeze([
-  '0.2.2-rc.1'
+export const DSH_SMOKE_TARGETS = Object.freeze([
+  '0.3.0-rc.1'
 ])
 
 /**
- * Vendor generations each certified dsh line ships. The plugin takes cordis and
+ * Vendor generations each targeted dsh line ships. The plugin takes cordis and
  * schemastery as peers, so a smoke project must install the pair that the host
  * under test actually carries instead of one row pinned for every line.
  */
 const DSH_VENDOR_PINS = Object.freeze({
-  '0.2.2-rc.1': { cordis: '4.1.0', schemastery: '3.19.0' }
+  '0.3.0-rc.1': { cordis: '4.2.0', schemastery: '3.20.0' }
 })
 
 /** Fresh profile or a synthetic existing Qwen/general settings document. */
@@ -197,7 +197,7 @@ function peerDependencySpecs(manifest, dshVersion) {
     if (name === '@deepseek-ai/cordis') return `${name}@${vendor.cordis}`
     if (name === '@deepseek-ai/schemastery') return `${name}@${vendor.schemastery}`
     if (name.startsWith('@deepseek-ai/dsh-')) return `${name}@${dshVersion}`
-    if (name === 'react') return `${name}@18.3.1`
+    if (name === 'react') return `${name}@19.3.1`
     if (name === 'zod') return `${name}@4.6.7`
     throw new Error(`compat smoke does not know how to pin peer dependency ${name}`)
   })
@@ -221,7 +221,7 @@ async function prepareSmokeProject({ projectRoot, smokeProject, dshVersion, pnpm
   const specs = [
     `@deepseek-ai/dsh@${dshVersion}`,
     ...peerDependencySpecs(manifest, dshVersion),
-    'react-dom@18.3.1',
+    'react-dom@19.3.1',
   ]
   console.log(`[compat] installing dsh ${dshVersion} in an isolated project`)
   await runCommand(pnpm, ['add', '--save-exact', ...allowedBuilds.map((name) => `--allow-build=${name}`), ...specs], { cwd: smokeProject, env })
@@ -312,9 +312,9 @@ async function bootWeb({ dshBin, projectRoot, env }) {
  * This is intentionally not called an end-to-end ASR test; it does not contact
  * a microphone, ASR model, or download.
  */
-export async function runCompatibilitySmoke({ projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url))), dshVersion = '0.2.2-rc.1', scenario = 'fresh', pnpm = 'pnpm', packageSpec, browser = false } = {}) {
-  if (!VERIFIED_DSH_SMOKE_VERSIONS.includes(dshVersion)) {
-    throw new Error(`compat smoke requires one of the verified DSH versions: ${VERIFIED_DSH_SMOKE_VERSIONS.join(', ')}`)
+export async function runCompatibilitySmoke({ projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url))), dshVersion = '0.3.0-rc.1', scenario = 'fresh', pnpm = 'pnpm', packageSpec, browser = false } = {}) {
+  if (!DSH_SMOKE_TARGETS.includes(dshVersion)) {
+    throw new Error(`compat smoke requires one of the supported DSH versions: ${DSH_SMOKE_TARGETS.join(', ')}`)
   }
   if (!SMOKE_SCENARIOS.includes(scenario)) {
     throw new Error(`compat smoke requires one of the scenarios: ${SMOKE_SCENARIOS.join(', ')}`)
@@ -386,7 +386,7 @@ export async function runCompatibilitySmoke({ projectRoot = resolve(fileURLToPat
 
 function printHelp() {
   console.log('Usage: node scripts/compat-smoke.mjs --dsh-version <version> [--scenario fresh|canonical]')
-  console.log(`Verified versions: ${VERIFIED_DSH_SMOKE_VERSIONS.join(', ')}`)
+  console.log(`Target versions: ${DSH_SMOKE_TARGETS.join(', ')}`)
   console.log(`Scenarios: ${SMOKE_SCENARIOS.join(', ')} (default: every scenario, one isolated profile each)`)
   console.log('Boots a temporary dsh web profile with the local plugin, calls getSettings, writes a settings field, restarts, and reads it back.')
 }
@@ -399,7 +399,7 @@ if (invokedPath === modulePath) {
     printHelp()
   } else {
     const index = args.indexOf('--dsh-version')
-    const dshVersion = index >= 0 ? args[index + 1] : '0.2.2-rc.1'
+    const dshVersion = index >= 0 ? args[index + 1] : '0.3.0-rc.1'
     const scenarioIndex = args.indexOf('--scenario')
     const scenario = scenarioIndex >= 0 ? args[scenarioIndex + 1] : undefined
     // Every scenario runs by default so a certification pass covers the fresh

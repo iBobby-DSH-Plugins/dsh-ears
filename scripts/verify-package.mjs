@@ -19,7 +19,7 @@ export async function verifyPackage(root, { loadRemotes = true } = {}) {
   assert.equal(manifest.name, 'dsh-ears')
   assert.equal(manifest.version, '0.4.3')
   assert.equal(manifest.type, 'module')
-  assert.equal(manifest.engines.dsh, '>=0.2.2-rc.1')
+  assert.equal(manifest.engines.dsh, '0.3.0-rc.1')
   assert.equal(manifest.main, 'lib/index.js')
   assert.ok(!manifest.types, 'this plugin does not publish a declaration SDK')
   requireFile(manifest.main)
@@ -35,6 +35,9 @@ export async function verifyPackage(root, { loadRemotes = true } = {}) {
   const patch = readFileSync(join(root, manifest.dsh.bundle.patch), 'utf8')
   assert.match(patch, /- id: dsh-ears\s+name: dsh-ears/u, 'bundle patch must insert this package')
   assert.equal(manifest.dsh.client.platform, 'web')
+  const retired = '@deepseek-ai/dsh-client-ui-settings-plugins'
+  assert.ok(!manifest.dsh.client.inject.includes(retired))
+  assert.ok(!manifest.peerDependencies[retired] && !manifest.devDependencies?.[retired])
   for (const name of ['@fugood/whisper.node', '@deepseek-ai/dsh-credentials', '@deepseek-ai/dsh-llm', 'zustand', 'immer']) {
     assert.ok(!manifest.dependencies?.[name] && !manifest.peerDependencies?.[name], `removed or Host-owned runtime dependency: ${name}`)
   }
