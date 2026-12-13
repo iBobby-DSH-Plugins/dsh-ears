@@ -85,7 +85,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
         {
           name: 'settings.section',
           id: 'dsh-ears',
-          order: 16,
+          order: 1010,
           label: sectionLabel(),
           inject: () => ({
             hooks: {

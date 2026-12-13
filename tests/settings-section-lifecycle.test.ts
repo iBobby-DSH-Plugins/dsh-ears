@@ -18,6 +18,9 @@ vi.mock('react', () => ({
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
   IconChevronDownOutlineRegular: () => null,
   Input: () => null,
+  Button: "button",
+  SegmentedControl: () => null,
+  Switch: () => null,
   Menu: ({ anchor }: { anchor: unknown }) => anchor,
   Tooltip: ({ children }: { children: unknown }) => children
 }))

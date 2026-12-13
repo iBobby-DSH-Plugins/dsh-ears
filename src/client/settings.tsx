@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } fro
 import type { ChangeEvent, ReactNode } from 'react'
 import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
 import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
-import { IconChevronDownOutlineRegular, Input, Menu, Tooltip, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, SegmentedControl, Switch, IconChevronDownOutlineRegular, Input, Menu, Tooltip, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives'
 import Github from '@thesvg/react/github'
 import { QWEN3_MODELS, DEFAULT_EARS_SETTINGS, type EarsSettings } from '../config.js'
 import { EMPTY_SHORTCUT_RECORDER, formatModifierChord, formatShortcut, isReservedShortcut, reduceShortcutRecorder, shortcutRejectReason } from '../shortcut.js'
@@ -35,7 +35,6 @@ export function createSettingsHook(store: SnapshotStore<EarsSettings>): EarsSett
 export function EarsSettingsSection(props: EarsSettingsSectionProps): ReactNode {
   const state = props.useEarsCard((snapshot) => snapshot)
   const tabsId = useId()
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const flushRef = useRef(props.flush)
   flushRef.current = props.flush
   const [activeTab, setActiveTab] = useState<'general' | 'recognition' | 'about'>('general')
@@ -49,55 +48,38 @@ export function EarsSettingsSection(props: EarsSettingsSectionProps): ReactNode 
   ]
   return (
     <section className={styles.section}>
-      <h2 className={styles.title}>{t('title')}</h2>
-      <p className={styles.intro}>{t('description')}</p>
+      <div>
+        <h2 className={styles.title}>{t('title')}</h2>
+        <p className={styles.intro}>{t('description')}</p>
+      </div>
       {state.recoveredSettingsFields?.length > 0 ? <p className={styles.notice} role="alert">{t('recoveredSettings')}</p> : null}
       {state.loadFailed ? <p className={styles.notice} role="alert">{t('loadFailed')}</p> : !state.loaded ? null : !state.writable ? <p className={styles.notice}>{t('readOnly')}</p> : state.failed ? <p className={`${styles.notice} ${styles.noticeError}`} role="alert">{t('saveFailed')}</p> : null}
-      <div className={styles.tabs} role="tablist" aria-label={t('tabs')}>
-        {tabs.map((tab, index) => {
-          const selected = tab.id === activeTab
-          return (
-            <button key={tab.id} ref={(element) => { tabRefs.current[index] = element }} id={`${tabsId}-tab-${tab.id}`} type="button" role="tab" className={styles.tab} aria-selected={selected} aria-controls={`${tabsId}-panel-${tab.id}`} data-active={selected ? 'true' : undefined} tabIndex={selected ? 0 : -1}
-              onClick={() => {
-                setActiveTab(tab.id)
-              }}
-              onKeyDown={(event) => {
-                let nextIndex: number
-                switch (event.key) {
-                  case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break
-                  case 'ArrowLeft': nextIndex = (index - 1 + tabs.length) % tabs.length; break
-                  case 'Home': nextIndex = 0; break
-                  case 'End': nextIndex = tabs.length - 1; break
-                  default: return
-                }
-                event.preventDefault()
-                const nextTab = tabs[nextIndex]
-                setActiveTab(nextTab.id)
-                tabRefs.current[nextIndex]?.focus()
-              }}>
-              {tab.label}
-            </button>
-          )
-        })}
-      </div>
+      <SegmentedControl id={tabsId} label={t('tabs')} value={activeTab} onChange={setActiveTab}
+        options={tabs.map(tab => ({ value: tab.id, label: tab.label }))} />
       {activeTab === 'general' ? (
-        <div id={`${tabsId}-panel-general`} role="tabpanel" aria-labelledby={`${tabsId}-tab-general`} className={styles.panel}>
-          <SelectRow label={t('shortcutEnabled')} hint={t('shortcutEnabledHint')} value={state.voiceShortcutEnabled.text} options={[['on', t('enabledOn')], ['off', t('enabledOff')]]} disabled={!state.writable} invalid={state.voiceShortcutEnabled.invalid} onChange={(value) => props.edit('voiceShortcutEnabled', value)} />
+        <div id={`${tabsId}-general-panel`} role="tabpanel" aria-labelledby={`${tabsId}-general`} className={styles.panel}>
+          <RowField label={t('shortcutEnabled')} hint={t('shortcutEnabledHint')} invalid={state.voiceShortcutEnabled.invalid}>
+            <Switch label={t('shortcutEnabled')} checked={state.voiceShortcutEnabled.text === 'on'} disabled={!state.writable}
+              onChange={checked => props.edit('voiceShortcutEnabled', checked ? 'on' : 'off')} />
+          </RowField>
           {state.voiceShortcutEnabled.text === 'on' ? (
             <ShortcutRecorderRow label={t('shortcut')} hint={t('shortcutHint')} value={state.voiceShortcut.text} disabled={!state.writable} invalid={state.voiceShortcut.invalid} onChange={(value) => props.edit('voiceShortcut', value)} onReset={() => props.edit('voiceShortcut', DEFAULT_EARS_SETTINGS.voiceShortcut)} t={t} />
           ) : null}
-          <SelectRow label={t('soundsEnabled')} hint={t('soundsEnabledHint')} value={state.voiceSoundsEnabled.text} options={[['on', t('enabledOn')], ['off', t('enabledOff')]]} disabled={!state.writable} invalid={state.voiceSoundsEnabled.invalid} onChange={(value) => props.edit('voiceSoundsEnabled', value)} />
+          <RowField label={t('soundsEnabled')} hint={t('soundsEnabledHint')} invalid={state.voiceSoundsEnabled.invalid}>
+            <Switch label={t('soundsEnabled')} checked={state.voiceSoundsEnabled.text === 'on'} disabled={!state.writable}
+              onChange={checked => props.edit('voiceSoundsEnabled', checked ? 'on' : 'off')} />
+          </RowField>
           <TextRow label={t('recordingLimit')} hint={t('recordingLimitHint')} value={state.maxRecordingSeconds.text} disabled={!state.writable} invalid={state.maxRecordingSeconds.invalid} numeric onChange={(event) => props.edit('maxRecordingSeconds', event.target.value)} onBlur={props.flush} />
         </div>
       ) : activeTab === 'recognition' ? (
-        <div id={`${tabsId}-panel-recognition`} role="tabpanel" aria-labelledby={`${tabsId}-tab-recognition`} className={styles.panel}>
+        <div id={`${tabsId}-recognition-panel`} role="tabpanel" aria-labelledby={`${tabsId}-recognition`} className={styles.panel}>
             <SelectRow label={t('qwenModelLabel')} hint={t('backendHintLocalQwen')} value={state.localQwenModel.text} options={QWEN3_MODELS.map((model) => [model, model] as [string, string])} disabled={!state.writable} invalid={state.localQwenModel.invalid} onChange={(value) => props.edit('localQwenModel', value)} />
             <TextRow label={t('qwenTtlLabel')} hint={t('qwenTtlHint')} value={state.localQwenIdleTtlMinutes.text} disabled={!state.writable} invalid={state.localQwenIdleTtlMinutes.invalid} numeric onChange={(event) => props.edit('localQwenIdleTtlMinutes', event.target.value)} onBlur={props.flush} />
             <TextRow label={t('qwenPromptLabel')} hint={t('qwenPromptHint')} value={state.localQwenPrompt.text} placeholder={t('qwenPromptPlaceholder')} disabled={!state.writable} invalid={state.localQwenPrompt.invalid} onChange={(event) => props.edit('localQwenPrompt', event.target.value)} onBlur={props.flush} />
             <QwenModelManager remote={props.remote} model={state.localQwenModel.text} t={t} flush={props.flush} />
         </div>
       ) : (
-        <div id={`${tabsId}-panel-about`} role="tabpanel" aria-labelledby={`${tabsId}-tab-about`} className={styles.panel}>
+        <div id={`${tabsId}-about-panel`} role="tabpanel" aria-labelledby={`${tabsId}-about`} className={styles.panel}>
           <AboutPanel t={t} loadAbout={props.loadAbout} />
         </div>
       )}
@@ -223,7 +205,7 @@ function ShortcutRecorderRow({ label, hint, value, disabled, invalid, onChange, 
       <div className={styles.shortcutControl}>
         <button
           type="button"
-          className={`${styles.selector} ${customized ? styles.selectorHasReset : ''}`}
+          className={styles.selector}
           aria-label={label}
           aria-invalid={invalid}
           disabled={disabled}
@@ -232,7 +214,7 @@ function ShortcutRecorderRow({ label, hint, value, disabled, invalid, onChange, 
           <span className={styles.selectorLabel}>{capturing ? captureLabel : formatShortcut(value, SHORTCUT_PLATFORM)}</span>
         </button>
         {customized ? (
-          <button type="button" className={styles.shortcutAction} disabled={disabled} onClick={onReset}>{t('shortcutClear')}</button>
+          <Button size="sm" variant="outline" disabled={disabled} onClick={onReset}>{t('shortcutClear')}</Button>
         ) : null}
       </div>
     </RowField>
@@ -347,23 +329,23 @@ function QwenModelManager({ remote, model, t, flush }: {
       {error ?? status?.error ? <div className={styles.statusError} role="alert">{error ?? status?.error}</div> : null}
       <div className={styles.rowDescInline}>
         {status?.supported && (!status.downloaded || !status.runtimeInstalled) && !status.downloading ? (
-          <button type="button" className={styles.linkButton} disabled={busy} onClick={() => void action('downloadQwenModel')}>{t('qwenDownload')}</button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void action('downloadQwenModel')}>{t('qwenDownload')}</Button>
         ) : null}
         {status?.downloading ? (
-          <button type="button" className={styles.linkButton} disabled={busy} onClick={() => void action('cancelQwenModelDownload')}>{t('qwenCancel')}</button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void action('cancelQwenModelDownload')}>{t('qwenCancel')}</Button>
         ) : null}
         {status?.downloaded && !status.loaded ? (
-          <button type="button" className={styles.linkButton} disabled={busy} onClick={() => void action('startQwenService')}>{t('qwenStart')}</button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void action('startQwenService')}>{t('qwenStart')}</Button>
         ) : null}
         {status?.loaded ? (
-          <button type="button" className={styles.linkButton} disabled={busy || status.activeSessions > 0} onClick={() => void action('unloadQwenService')}>{t('qwenUnload')}</button>
+          <Button size="sm" variant="outline" disabled={busy || status.activeSessions > 0} onClick={() => void action('unloadQwenService')}>{t('qwenUnload')}</Button>
         ) : null}
         {status?.downloaded ? (
-          <button type="button" className={styles.linkButton} disabled={busy || status.activeSessions > 0} onClick={() => {
+          <Button size="sm" variant="outline" disabled={busy || status.activeSessions > 0} onClick={() => {
             if (!confirmDelete) { setConfirmDelete(true); return }
             setConfirmDelete(false)
             void action('deleteQwenModel')
-          }}>{confirmDelete ? t('qwenDeleteConfirm') : t('qwenDelete')}</button>
+          }}>{confirmDelete ? t('qwenDeleteConfirm') : t('qwenDelete')}</Button>
         ) : null}
       </div>
     </div>
