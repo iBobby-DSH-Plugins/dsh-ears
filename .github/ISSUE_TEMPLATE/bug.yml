@@ -49,6 +49,7 @@ body:
     attributes:
       label: DeepSeek Harness
       options:
+        - 0.3.0-rc.2
         - 0.3.0-rc.1
         - Other (say which in notes)
     validations:

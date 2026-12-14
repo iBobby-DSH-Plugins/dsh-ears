@@ -19,7 +19,7 @@ export async function verifyPackage(root, { loadRemotes = true } = {}) {
   assert.equal(manifest.name, 'dsh-ears')
   assert.equal(manifest.version, '0.4.3')
   assert.equal(manifest.type, 'module')
-  assert.equal(manifest.engines.dsh, '0.3.0-rc.1')
+  assert.equal(manifest.engines.dsh, '0.3.0-rc.1 || 0.3.0-rc.2')
   assert.equal(manifest.main, 'lib/index.js')
   assert.ok(!manifest.types, 'this plugin does not publish a declaration SDK')
   requireFile(manifest.main)

@@ -18,7 +18,7 @@ describe('installed about info', () => {
     expect(about.repositorySlug).toBe(PLUGIN_REPOSITORY_SLUG)
     expect(about.version).toBe('0.4.3')
     expect(about.license).toBe('MIT')
-    expect(about.dshCompatibility).toBe('0.3.0-rc.1')
+    expect(about.dshCompatibility).toBe('0.3.0-rc.1 || 0.3.0-rc.2')
     expect(about).not.toHaveProperty('updateCommand')
     const descriptor = EARS_REMOTE_DESCRIPTORS.find(({ method }) => method === 'getAbout')
     expect(descriptor?.result.create().parse(about)).toEqual(about)
@@ -38,7 +38,7 @@ describe('installed about info', () => {
       repositorySlug: PLUGIN_REPOSITORY_SLUG,
       version: '0.0.0',
       license: 'MIT',
-      dshCompatibility: '0.3.0-rc.1'
+      dshCompatibility: '0.3.0-rc.1 || 0.3.0-rc.2'
     })
   })
 })

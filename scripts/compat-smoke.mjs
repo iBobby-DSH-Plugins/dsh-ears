@@ -10,7 +10,7 @@ import { realpath } from 'node:fs/promises'
 import { verifyPackage } from './verify-package.mjs'
 
 export const DSH_SMOKE_TARGETS = Object.freeze([
-  '0.3.0-rc.1'
+  '0.3.0-rc.2', '0.3.0-rc.1'
 ])
 
 /**
@@ -19,6 +19,7 @@ export const DSH_SMOKE_TARGETS = Object.freeze([
  * under test actually carries instead of one row pinned for every line.
  */
 const DSH_VENDOR_PINS = Object.freeze({
+  '0.3.0-rc.2': { cordis: '4.2.0', schemastery: '3.20.0' },
   '0.3.0-rc.1': { cordis: '4.2.0', schemastery: '3.20.0' }
 })
 
@@ -312,7 +313,7 @@ async function bootWeb({ dshBin, projectRoot, env }) {
  * This is intentionally not called an end-to-end ASR test; it does not contact
  * a microphone, ASR model, or download.
  */
-export async function runCompatibilitySmoke({ projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url))), dshVersion = '0.3.0-rc.1', scenario = 'fresh', pnpm = 'pnpm', packageSpec, browser = false } = {}) {
+export async function runCompatibilitySmoke({ projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url))), dshVersion = DSH_SMOKE_TARGETS[0], scenario = 'fresh', pnpm = 'pnpm', packageSpec, browser = false } = {}) {
   if (!DSH_SMOKE_TARGETS.includes(dshVersion)) {
     throw new Error(`compat smoke requires one of the supported DSH versions: ${DSH_SMOKE_TARGETS.join(', ')}`)
   }
@@ -399,7 +400,7 @@ if (invokedPath === modulePath) {
     printHelp()
   } else {
     const index = args.indexOf('--dsh-version')
-    const dshVersion = index >= 0 ? args[index + 1] : '0.3.0-rc.1'
+    const dshVersion = index >= 0 ? args[index + 1] : DSH_SMOKE_TARGETS[0]
     const scenarioIndex = args.indexOf('--scenario')
     const scenario = scenarioIndex >= 0 ? args[scenarioIndex + 1] : undefined
     // Every scenario runs by default so a certification pass covers the fresh

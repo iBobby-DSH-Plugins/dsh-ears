@@ -4,7 +4,7 @@
 
 ## Tooling and editing
 
-Use pnpm 11.19.0, Node `^24.22.3 || >=26.13.1` and the exact versions in package.json and the lockfile. Development dependencies target DSH 0.3.0-rc.1 with Cordis 4.2.0/Schemastery 3.20.0.
+Use pnpm 11.19.0, Node `^24.22.3 || >=26.13.1` and the exact versions in package.json and the lockfile. Development dependencies target DSH 0.3.0-rc.2 with Cordis 4.2.0/Schemastery 3.20.0.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -25,7 +25,7 @@ Edit src, never generated lib. Commit the matching complete lib JS/maps with sou
 | pnpm check:dist | Independent dirty-candidate rebuild, complete file/content comparison, actual pack, links/resources/maps, isolated tarball/Git installation and real Host/Client loading |
 | pnpm check | typecheck + test + check:dist; no redundant maintained-lib build |
 | pnpm verify:package | Current package/entry/Remote/native-module contract |
-| pnpm compat:smoke | Target DSH 0.3.0-rc.1 fresh/canonical synthetic Qwen settings and browser loader smoke |
+| pnpm compat:smoke | Target DSH 0.3.0-rc.2 fresh/canonical synthetic Qwen settings and browser loader smoke |
 
 check:dist never overwrites the maintained lib before comparing it. A stale, missing or extra file fails with its path; rebuild explicitly, inspect and commit the matching output. It packs the actual candidate without suppressing installation scripts. It also builds a disposable Git fixture from that candidate and asks the target DSH CLI to acquire both tarball and Git forms into isolated profiles, independently of checkout/dev dependencies/reference sources. Its temporary fixture commit does not touch the project's Git history.
 
@@ -43,4 +43,4 @@ After installing development dependencies and building, use the absolute checkou
 
 Package version remains 0.4.3; no release is implied. There is no automatic npm publishing workflow or inherited upstream publication authorization. Maintainer-authorized publication can use the existing offline release:check metadata command and the same verified tarball. Current installation and updates use this fork's Git source or a verified tarball.
 
-Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending. The isolated smoke scenarios target this version. Model inference and microphone capture require separate acceptance.
+Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending. The isolated smoke scenarios target this version. Model inference and microphone capture require separate acceptance.

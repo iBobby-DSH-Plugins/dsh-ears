@@ -8,7 +8,7 @@ This is a fork of [WizisCool/dsh-ears](https://github.com/WizisCool/dsh-ears). I
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending.
+Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending.
 
 Browser checks used simulated microphone input and local Qwen3-ASR MLX inference. Physical microphone testing remains pending.
 
