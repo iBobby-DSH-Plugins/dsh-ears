@@ -1,49 +1,32 @@
-# dsh-ears
+# Local Dictation
 
-[中文](README.md) · English
+[简体中文](README.md) · English
 
-Local Qwen3-ASR MLX voice input for DSH Web UI and Desktop on Apple Silicon macOS. Transcription stays in an editable draft for manual sending.
+Dictate locally on an Apple Silicon Mac, review the draft and send it yourself.
 
-This is a fork of [WizisCool/dsh-ears](https://github.com/WizisCool/dsh-ears). Install and update from this fork's Git repository or a verified tarball. Upstream npm releases do not contain this fork's changes.
+DSH 0.3.0-rc.4 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending. Apple Silicon macOS · Python 3.10+
 
-## Compatibility
+Plugin Node.js range `^24.22.3 || >=26.13.1`
 
-Verified with DSH 0.3.0-rc.4 through source review and automated checks. Desktop testing is pending.
+## Install and use
 
-Browser checks used simulated microphone input and local Qwen3-ASR MLX inference. Physical microphone testing remains pending.
+In DSH Desktop, open Plugins → Add plugin → Git repository and paste this URL. Quit and reopen DSH after installation.
 
-Requires Apple Silicon macOS, discoverable Python 3.10+, and DSH's supported Node runtime (`^24.22.3 || >=26.13.1`). DSH manages installation dependencies; the plugin ships prebuilt JavaScript and does not compile during installation. Model setup is separate and initially needs PyPI/Hugging Face access.
-
-## Install
-
-Desktop: open DeepSeek Harness once to initialize its application-owned profile, then fully quit it. Use the application's installed CLI:
-
-```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-ears.git
 ```
 
-Web:
+Install the Qwen3-ASR MLX runtime and model under Recognition in plugin settings. Initial downloads require PyPI and Hugging Face.
 
-```sh
-dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
-```
+![Shortcut, sounds and recording limit](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-ears/master/docs/images/voice-shortcut.webp)
 
-For a fixed candidate, append `#<commit>` to the Git URL, or replace the URL with the absolute path of its verified `dsh-ears-0.5.1.tgz`. Use a fork commit containing the checked `lib/` artifacts. Restart the Host and refresh the Client after installation.
+## Two ways to dictate
 
-To update, repeat the same add command with this fork's URL or the desired new commit/tarball. Restart the Host and refresh the Client. The About panel links to this fork's instructions; it does not query upstream npm or install updates automatically.
+- **Live** — Click the waveform or press `Ctrl+Shift+Space` to start and stop.
+- **After recording** — Enable native dictation under Plugins → Voice input and choose Qwen3-ASR MLX.
 
-## Use
+Recognition runs locally. Tested with a simulated microphone only. [Usage and settings](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/usage.en.md)
 
-In dsh-ears settings → Recognition, install the runtime/model and choose the model, context prompt and idle TTL. Start/stop with the Composer waveform button or `Ctrl+Shift+Space`, review the draft and send manually. No separate API server is required; inference stays local.
+## Sources and licensing
 
-For dictation after recording, enable Voice Input in Plugins and explicitly select **Qwen3-ASR MLX**. The native microphone follows that selection. The waveform button always uses local streaming recognition.
-
-## Documentation
-
-[Usage and settings](docs/usage.en.md) · [Development and verification](docs/development.md) · [Project documents](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Development rules](AGENTS.md)
-
-[History](CHANGELOG.md) · [Security](SECURITY.md)
-
-## License
-
-Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from WizisCool/dsh-ears](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
+Original code and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from WizisCool/dsh-ears](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/THIRD_PARTY_NOTICES.md) remains under MIT, exempt from MITNC restrictions.
