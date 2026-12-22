@@ -17,7 +17,7 @@ export async function verifyPackage(root, { loadRemotes = true } = {}) {
   assertNoInstallBuild(manifest)
   const requireFile = (file) => assert.ok(typeof file === 'string' && existsSync(join(root, file)) && statSync(join(root, file)).isFile(), `missing package file: ${file}`)
   assert.equal(manifest.name, 'dsh-ears')
-  assert.equal(manifest.version, '0.4.3')
+  assert.equal(manifest.version, '0.5.0')
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.engines.dsh, '0.3.0-rc.1 || 0.3.0-rc.2')
   assert.equal(manifest.main, 'lib/index.js')
@@ -77,6 +77,6 @@ export async function verifyPackage(root, { loadRemotes = true } = {}) {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { await verifyPackage(root); console.log('Package contract verified for dsh-ears@0.4.3') }
+  try { await verifyPackage(root); console.log('Package contract verified for dsh-ears@0.5.0') }
   catch (error) { console.error(error.message); process.exitCode = 1 }
 }

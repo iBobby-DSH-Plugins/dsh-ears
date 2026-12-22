@@ -60,7 +60,7 @@ body:
     attributes:
       label: dsh-ears version
       description: Settings → About, or `from source`.
-      placeholder: 0.4.3
+      placeholder: 0.5.0
     validations:
       required: true
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "dsh-ears 语音输入",
+    "title": "本地语音输入",
     "description": "使用本地 Qwen3-ASR MLX 转写到可编辑草稿，由用户手动发送"
   }
 }

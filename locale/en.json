@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "dsh-ears",
+    "title": "Local Dictation",
     "description": "Local Qwen3-ASR MLX dictation into an editable draft for manual sending"
   }
 }

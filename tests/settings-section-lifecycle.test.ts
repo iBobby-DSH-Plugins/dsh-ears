@@ -40,7 +40,7 @@ describe('EarsSettingsSection lifecycle', () => {
   it.each([['English', localeEn], ['Chinese', localeZh]] as const)('links updates to the fork instructions in %s', (_name, dictionary) => {
     reactMocks.useEffect.mockClear()
     reactMocks.useState.mockReset()
-    reactMocks.useState.mockImplementation((initial) => initial === 'general' ? ['about', vi.fn()] : initial === null ? [{ repository: 'https://github.com/iBobby-DSH-Plugins/dsh-ears', repositorySlug: '@iBobby-DSH-Plugins/dsh-ears', version: '0.4.3', license: 'MITNC-1.0 (iBobby) / MIT (upstream)', dshCompatibility: '0.3.0-rc.1 || 0.3.0-rc.2' }, vi.fn()] : [initial, vi.fn()])
+    reactMocks.useState.mockImplementation((initial) => initial === 'general' ? ['about', vi.fn()] : initial === null ? [{ repository: 'https://github.com/iBobby-DSH-Plugins/dsh-ears', repositorySlug: '@iBobby-DSH-Plugins/dsh-ears', version: '0.5.0', license: 'MITNC-1.0 (iBobby) / MIT (upstream)', dshCompatibility: '0.3.0-rc.1 || 0.3.0-rc.2' }, vi.fn()] : [initial, vi.fn()])
     const tree = EarsSettingsSection({
       useEarsCard: (selector) => selector(cardState), earsT: (key) => dictionary[key], flush: vi.fn(), loadAbout: vi.fn(async () => null)
     } as Parameters<typeof EarsSettingsSection>[0])

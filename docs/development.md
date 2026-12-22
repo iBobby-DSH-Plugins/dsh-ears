@@ -41,6 +41,6 @@ After installing development dependencies and building, use the absolute checkou
 
 ## Release status
 
-Package version remains 0.4.3; no release is implied. There is no automatic npm publishing workflow or inherited upstream publication authorization. Maintainer-authorized publication can use the existing offline release:check metadata command and the same verified tarball. Current installation and updates use this fork's Git source or a verified tarball.
+The Git release version is defined in `package.json`. There is no automatic npm publishing workflow or inherited upstream publication authorization. Maintainer-authorized publication can use the existing offline release:check metadata command and the same verified tarball. Current installation and updates use this fork's Git source or a verified tarball.
 
 Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending. The isolated smoke scenarios target this version. Model inference and microphone capture require separate acceptance.

@@ -2,6 +2,10 @@
 
 All notable changes to dsh-ears are recorded here.
 
+## [0.5.0] - 2026-12-22
+
+Share local Qwen recognition between dictation and live editing. Refresh the market icon, localized name and license display.
+
 ## [0.4.3] - 2026-10-17
 
 Bailian console guidance. The upgraded Alibaba Cloud Model Studio console lists each ASR family with its synchronous, file-transcription, streaming, message, and realtime members side by side. This patch rejects the non-synchronous variants before they reach the sync endpoint, turns model-selection and model-not-found failures into actionable guidance, and treats Qwen-Audio 3.1's short-audio no-word reply as empty speech. No dsh baseline or peer-range change: `0.4.3` is a drop-in patch for `0.4.2`.
