@@ -44,4 +44,8 @@ dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears
 
 [使用与设置](docs/usage.zh.md) · [开发与验证](docs/development.md) · [项目文档](docs/README.md) · [贡献](CONTRIBUTING.md) · [开发规范](AGENTS.md)
 
-[历史](CHANGELOG.md) · [安全](SECURITY.md) · [MIT](LICENSE)
+[历史](CHANGELOG.md) · [安全](SECURITY.md)
+
+## 许可证
+
+iBobby 的原创代码、修改、提示词和文档采用 [MITNC-1.0](LICENSE)。[上游 WizisCool/dsh-ears](docs/THIRD_PARTY_NOTICES.md) 的代码保留 MIT 许可，不受 MITNC 附加限制。

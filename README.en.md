@@ -42,4 +42,8 @@ For dictation after recording, enable Voice Input in Plugins and explicitly sele
 
 [Usage and settings](docs/usage.en.md) · [Development and verification](docs/development.md) · [Project documents](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Development rules](AGENTS.md)
 
-[History](CHANGELOG.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+[History](CHANGELOG.md) · [Security](SECURITY.md)
+
+## License
+
+Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from WizisCool/dsh-ears](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.

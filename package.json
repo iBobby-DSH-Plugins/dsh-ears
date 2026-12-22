@@ -3,7 +3,7 @@
   "version": "0.4.3",
   "description": "Local Qwen3-ASR MLX voice input for DeepSeek Harness: microphone to editable draft and manual send",
   "icon": "./assets/icon.svg",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "JUNZE",
   "homepage": "https://github.com/iBobby-DSH-Plugins/dsh-ears#readme",
   "bugs": {
@@ -43,6 +43,7 @@
     "README.md",
     "README.en.md",
     "LICENSE",
+    "docs/THIRD_PARTY_NOTICES.md",
     "assets",
     "python/qwen3_worker.py",
     "locale/*.json",

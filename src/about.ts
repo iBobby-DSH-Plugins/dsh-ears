@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const PLUGIN_LICENSE = 'MIT'
+export const PLUGIN_LICENSE = 'MITNC-1.0 (iBobby) / MIT (upstream)'
 export const PLUGIN_REPOSITORY_URL = 'https://github.com/iBobby-DSH-Plugins/dsh-ears'
 export const PLUGIN_REPOSITORY_SLUG = '@iBobby-DSH-Plugins/dsh-ears'
 export const DSH_COMPATIBILITY = '0.3.0-rc.1 || 0.3.0-rc.2'
@@ -23,7 +23,7 @@ export function readInstalledAboutInfo(packageJsonPath = resolvePackageJsonPath(
     repository?: unknown
   }
   const version = typeof raw.version === 'string' && raw.version.trim() !== '' ? raw.version.trim() : '0.0.0'
-  const license = typeof raw.license === 'string' && raw.license.trim() !== '' ? raw.license.trim() : PLUGIN_LICENSE
+  const license = typeof raw.license === 'string' && raw.license.trim() !== '' && raw.license !== 'SEE LICENSE IN LICENSE' ? raw.license.trim() : PLUGIN_LICENSE
   const repository = repositoryUrlFromPackage(raw.repository)
   return {
     repository,
