@@ -2,6 +2,10 @@
 
 All notable changes to dsh-ears are recorded here.
 
+## [0.5.1] - 2026-12-22
+
+Support DSH 0.3.0-rc.4 and its updated Cordis and Schemastery packages.
+
 ## [0.5.0] - 2026-12-22
 
 Share local Qwen recognition between dictation and live editing. Refresh the market icon, localized name and license display.

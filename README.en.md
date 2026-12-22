@@ -8,7 +8,7 @@ This is a fork of [WizisCool/dsh-ears](https://github.com/WizisCool/dsh-ears). I
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending.
+Verified with DSH 0.3.0-rc.4 through source review and automated checks. Desktop testing is pending.
 
 Browser checks used simulated microphone input and local Qwen3-ASR MLX inference. Physical microphone testing remains pending.
 
@@ -28,7 +28,7 @@ Web:
 dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
-For a fixed candidate, append `#<commit>` to the Git URL, or replace the URL with the absolute path of its verified `dsh-ears-0.5.0.tgz`. Use a fork commit containing the checked `lib/` artifacts. Restart the Host and refresh the Client after installation.
+For a fixed candidate, append `#<commit>` to the Git URL, or replace the URL with the absolute path of its verified `dsh-ears-0.5.1.tgz`. Use a fork commit containing the checked `lib/` artifacts. Restart the Host and refresh the Client after installation.
 
 To update, repeat the same add command with this fork's URL or the desired new commit/tarball. Restart the Host and refresh the Client. The About panel links to this fork's instructions; it does not query upstream npm or install updates automatically.
 

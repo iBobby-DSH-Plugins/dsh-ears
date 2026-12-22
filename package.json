@@ -1,6 +1,6 @@
 {
   "name": "dsh-ears",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Local Qwen3-ASR MLX voice input for DeepSeek Harness: microphone to editable draft and manual send",
   "icon": "./assets/icon.svg",
   "license": "SEE LICENSE IN LICENSE",
@@ -26,7 +26,7 @@
   "type": "module",
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"
+    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4"
   },
   "main": "lib/index.js",
   "exports": {
@@ -85,7 +85,7 @@
     "test:watch": "vitest",
     "check:dist": "node scripts/check-dist.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm check:dist",
-    "compat:smoke": "node scripts/compat-smoke.mjs --dsh-version 0.3.0-rc.2",
+    "compat:smoke": "node scripts/compat-smoke.mjs --dsh-version 0.3.0-rc.4",
     "verify:package": "node scripts/verify-package.mjs",
     "release:check": "node scripts/release-check.mjs",
     "dev:watch": "tsdown --watch",
@@ -95,34 +95,34 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-settings": "0.3.0-rc.1 || 0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4",
     "@deepseek-ai/schemastery": "~3.20.0",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-client-store": "0.3.0-rc.1 || 0.3.0-rc.2"
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4"
   },
   "dependencies": {
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0",
-    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-settings": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.2",
-    "@deepseek-ai/schemastery": "3.20.0",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "3.20.1",
     "@thesvg/react": "3.3.14",
     "@types/node": "22.20.5",
     "@types/react": "19.3.2",
@@ -131,9 +131,9 @@
     "tsdown": "0.23.1",
     "typescript": "7.0.2",
     "vitest": "5.0.4",
-    "@deepseek-ai/dsh-client-store": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.4",
     "zustand": "4.5.7",
     "immer": "10.1.1",
-    "@deepseek-ai/dsh-experimental-speech-to-text": "0.3.0-rc.2"
+    "@deepseek-ai/dsh-experimental-speech-to-text": "0.3.0-rc.4"
   }
 }

@@ -82,13 +82,13 @@ export async function checkDist({ root = ROOT, rebuildOnly = false } = {}) {
     verifyMapsAndLinks(unpacked)
     // Development-only node_modules is not part of either installation candidate.
     rmSync(join(candidate, 'node_modules'), { recursive: true, force: true })
-    await runCompatibilitySmoke({ projectRoot: root, packageSpec: tarball, dshVersion: '0.3.0-rc.2', scenario: 'canonical', browser: true })
+    await runCompatibilitySmoke({ projectRoot: root, packageSpec: tarball, dshVersion: '0.3.0-rc.4', scenario: 'canonical', browser: true })
     // Main/CI owns this disposable Git fixture, never the real repository's history.
     run('git', ['init', '--quiet'], candidate)
     run('git', ['add', '.'], candidate)
     run('git', ['-c', 'user.name=Delivery Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '-m', 'prebuilt candidate'], candidate)
     const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: candidate, encoding: 'utf8' }).trim()
-    await runCompatibilitySmoke({ projectRoot: root, packageSpec: `git+${pathToFileURL(candidate).href}#${commit}`, dshVersion: '0.3.0-rc.2', scenario: 'fresh', browser: true })
+    await runCompatibilitySmoke({ projectRoot: root, packageSpec: `git+${pathToFileURL(candidate).href}#${commit}`, dshVersion: '0.3.0-rc.4', scenario: 'fresh', browser: true })
     console.log('Verified packed exports/resources/maps/docs, target DSH tarball/Git acquisition, Host and real browser Client loading')
   } finally { rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }) }
 }

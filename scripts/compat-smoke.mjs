@@ -10,7 +10,7 @@ import { realpath } from 'node:fs/promises'
 import { verifyPackage } from './verify-package.mjs'
 
 export const DSH_SMOKE_TARGETS = Object.freeze([
-  '0.3.0-rc.2', '0.3.0-rc.1'
+  '0.3.0-rc.4', '0.3.0-rc.2', '0.3.0-rc.1'
 ])
 
 /**
@@ -19,6 +19,7 @@ export const DSH_SMOKE_TARGETS = Object.freeze([
  * under test actually carries instead of one row pinned for every line.
  */
 const DSH_VENDOR_PINS = Object.freeze({
+  '0.3.0-rc.4': { cordis: '4.2.1', schemastery: '3.20.1' },
   '0.3.0-rc.2': { cordis: '4.2.0', schemastery: '3.20.0' },
   '0.3.0-rc.1': { cordis: '4.2.0', schemastery: '3.20.0' }
 })

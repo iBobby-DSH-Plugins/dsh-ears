@@ -8,7 +8,7 @@
 
 ## 兼容性
 
-已验证：DSH 0.3.0-rc.2（源码与自动化检查）；尚未完成 Desktop 实测。
+已验证：DSH 0.3.0-rc.4（源码与自动化检查）；尚未完成 Desktop 实测。
 
 已用浏览器模拟麦克风和本地 Qwen3-ASR MLX 模型验证听写与实时修订。尚未验证物理麦克风。
 
@@ -30,7 +30,7 @@ Web：
 dsh plugin --profile web add "git+https://github.com/iBobby-DSH-Plugins/dsh-ears.git"
 ```
 
-固定候选可在 Git URL 后加 `#<commit>`，也可把 URL 换成已验证 `dsh-ears-0.5.0.tgz` 的绝对路径。应选择包含已检查 `lib/` 产物的 fork 提交。安装后重启 Host 并刷新 Client。
+固定候选可在 Git URL 后加 `#<commit>`，也可把 URL 换成已验证 `dsh-ears-0.5.1.tgz` 的绝对路径。应选择包含已检查 `lib/` 产物的 fork 提交。安装后重启 Host 并刷新 Client。
 
 更新时重复相同的 add 命令，使用本 fork 的 URL 或新的指定提交/tarball，然后重启 Host、刷新 Client。关于页面链接到本 fork 的说明，不再查询上游 npm，也不会自动安装更新。
 
