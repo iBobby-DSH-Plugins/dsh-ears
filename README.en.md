@@ -4,7 +4,7 @@
 
 Dictate locally on an Apple Silicon Mac, review the draft and send it yourself.
 
-DSH 0.3.0-rc.4 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending. Apple Silicon macOS · Python 3.10+
+DSH 0.4.0-rc.1 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending. Apple Silicon macOS · Python 3.10+
 
 Plugin Node.js range `^24.22.3 || >=26.13.1`
 

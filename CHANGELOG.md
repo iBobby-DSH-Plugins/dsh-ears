@@ -2,6 +2,10 @@
 
 All notable changes to dsh-ears are recorded here.
 
+## [0.5.2] - 2026-12-26
+
+Target DSH 0.4.0-rc.1 with Cordis 4.3.0 and Schemastery 3.21.0.
+
 ## [0.5.1] - 2026-12-22
 
 Support DSH 0.3.0-rc.4 and its updated Cordis and Schemastery packages.
