@@ -22,7 +22,7 @@ Install the Qwen3-ASR MLX runtime and model under Plugins → My Plugins → Loc
 
 ## Two ways to dictate
 
-- **Live** — Click the waveform or press `Ctrl+Shift+Space` to start and stop.
+- **Live** — Click the waveform or press `Ctrl+Shift+Space` to start and stop. When conversations are side by side, focus the intended composer first.
 - **After recording** — Enable native dictation under Plugins → Voice input and choose Qwen3-ASR MLX.
 
 Recognition runs locally. Tested with a simulated microphone only. [Usage and settings](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/usage.en.md)

@@ -6,7 +6,7 @@ Use local Qwen3-ASR MLX on Apple Silicon macOS with discoverable Python 3.10+. I
 
 ## Live input and native dictation
 
-Click the waveform button or press `Ctrl+Shift+Space` to start/stop. The recognition bar shows progress and a waveform. Stop finishes recognition; discard cancels in-flight transcription. Escape ends voice work and leaves the accepted draft for review. Edit the draft and send manually. Reference chips and manual edits belong to the user.
+Click the waveform button or press `Ctrl+Shift+Space` to start/stop. With multiple composers, focus the intended editor first. If focus moves, the shortcut still stops the current recording. The recognition bar shows progress and a waveform. Stop finishes recognition; discard cancels in-flight transcription. Escape ends voice work and leaves the accepted draft for review. Edit the draft and send manually. Reference chips and manual edits belong to the user.
 
 Live results can shorten, clear or replace the previous preview. Manual edits prevent later results from overwriting the draft.
 

@@ -39,6 +39,24 @@ type VoiceInputButtonProps = {
   readonly earsT?: Translate
 }
 
+// A child sidebar and its parent can both mount a visible input. Route a
+// chord to the active recording even if focus moved since recording started.
+type ShortcutOwner = { button: HTMLButtonElement; recording: () => boolean }
+const shortcutOwners = new Set<ShortcutOwner>()
+
+function shortcutOwner(target: EventTarget | null): ShortcutOwner | undefined {
+  const visible = [...shortcutOwners].filter(owner => owner.button.offsetParent !== null)
+  const recording = visible.filter(owner => owner.recording())
+  const candidates = recording.length ? recording : visible
+  if (recording.length === 1) return recording[0]
+  if (target instanceof Element) {
+    const card = target.closest('[data-composer-card]')
+    if (card) return candidates.find(owner => owner.button.closest('[data-composer-card]') === card)
+    if (target.closest('input, textarea, [contenteditable]')) return
+  }
+  return candidates.length === 1 ? candidates[0] : undefined
+}
+
 export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettings, voiceSession, t: slotT, earsT }: VoiceInputButtonProps) {
   const t = slotT ?? earsT ?? fallbackTranslate
   const voiceSnapshot = useVoiceInputSession(voiceSession)
@@ -66,6 +84,10 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
     // composer cannot be swallowed by the input layer. Escape independently
     // ends active voice work before Agent interruption; other keys are left
     // untouched when the configurable chord does not match or is disabled.
+    const button = buttonRef.current
+    if (!button) return
+    const owner = { button, recording: () => recordingRef.current !== null }
+    shortcutOwners.add(owner)
     let composing = false
     let compositionEndsAt = 0
     const onCompositionStart = () => { composing = true }
@@ -81,10 +103,11 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.isComposing || event.keyCode === 229 || composing || Date.now() < compositionEndsAt || event.repeat) return
       const element = buttonRef.current
+      const target = event.target ?? document.activeElement
       if (event.key === 'Escape' && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
         const voiceState = voiceSession.getSnapshot().state
         const hasVoiceTask = voiceState === 'starting' || voiceState === 'recording' || voiceState === 'transcribing'
-        if (hasVoiceTask && document.visibilityState === 'visible' && element !== null && element.offsetParent !== null) {
+        if (hasVoiceTask && shortcutOwner(target) === owner && document.visibilityState === 'visible' && element !== null && element.offsetParent !== null) {
           event.preventDefault()
           // Agent interruption observes window BUBBLE. Consume this occurrence
           // in capture, including other listeners on the same window target.
@@ -96,12 +119,11 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
       const current = settingsRef.current
       if (current.voiceShortcutEnabled === false) return
       if (!matchesShortcut(current.voiceShortcut, event)) return
-      const target = event.target
       if (target instanceof Element && target.closest('[role="dialog"]') !== null) return
       if (document.visibilityState !== 'visible') return
-      if (element === null || element.offsetParent === null) return
+      if (shortcutOwner(target) !== owner) return
       event.preventDefault()
-      event.stopPropagation()
+      event.stopImmediatePropagation()
       toggleRef.current?.()
     }
     window.addEventListener('keydown', onKeyDown, true)
@@ -109,6 +131,7 @@ export function MicrophoneButton({ useInput, inputActions, remote, useEarsSettin
     window.addEventListener('compositionend', onCompositionEnd, true)
     window.addEventListener('blur', onBlur)
     return () => {
+      shortcutOwners.delete(owner)
       window.removeEventListener('keydown', onKeyDown, true)
       window.removeEventListener('compositionstart', onCompositionStart, true)
       window.removeEventListener('compositionend', onCompositionEnd, true)

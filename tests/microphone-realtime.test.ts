@@ -58,7 +58,7 @@ function fakeCapture() {
 // Minimal read-only composer surface used by the real submission adapter.
 class ComposerElement {
   constructor(readonly owner: object) {}
-  closest(selector: string) { return selector === '[data-composer-card]' ? this.owner : this }
+  closest(selector: string) { return selector === '[data-composer-card]' ? this.owner : selector === 'button' ? this : null }
   contains(target: unknown) { return target === this }
   disabled = false
   offsetParent: object | null = {}
@@ -78,7 +78,7 @@ function composerSurface(readDraft: () => string) {
   Object.defineProperty(editor, 'textContent', { get: readDraft })
   const microphone = new ComposerElement(card)
   const send = new ComposerElement(card)
-  return { microphone, gesture: (type: 'click' | 'keydown') => listeners.get(type)?.({
+  return { microphone, editor, gesture: (type: 'click' | 'keydown') => listeners.get(type)?.({
     type, target: type === 'keydown' ? editor : send, key: 'Enter'
   } as unknown as Event) }
 }
@@ -184,6 +184,35 @@ afterEach(() => {
 })
 
 describe('voice Escape priority', () => {
+  it('routes a shortcut to the focused child and stops that recording after focus moves', async () => {
+    const parent = setup()
+    parent.render()
+    hooks.refs = []
+    hooks.effects = []
+    hooks.initial = true
+    const child = setup()
+    child.render()
+    const chord = { code: 'Space', key: ' ', keyCode: 32, ctrlKey: true, shiftKey: true }
+    expect(windowKey(chord).event.preventDefault).not.toHaveBeenCalled()
+    expect(captureMock.create).not.toHaveBeenCalled()
+    windowKey({ ...chord, target: child.composer.editor })
+    await settle()
+    expect(captureMock.create).toHaveBeenCalledOnce()
+    expect(parent.remote.startRealtime).not.toHaveBeenCalled()
+    expect(child.remote.startRealtime).toHaveBeenCalledOnce()
+    windowKey({ ...chord, target: parent.composer.editor })
+    await settle()
+    expect(captureMock.create).toHaveBeenCalledOnce()
+    expect(child.capture.stop).toHaveBeenCalledOnce()
+    child.startup.resolve({ ok: true, value: { sessionId: 'child' } })
+    await settle()
+    expect(child.remote.finishRealtime).toHaveBeenCalledOnce()
+    expect(child.draft()).toBe('speech')
+    expect(parent.draft()).toBe('')
+    child.unmount()
+    parent.unmount()
+  })
+
   it.each(['starting', 'recording', 'transcribing'] as const)('ends %s before the agent interrupt observer', async (state) => {
     const app = setup()
     app.render().props.onClick()

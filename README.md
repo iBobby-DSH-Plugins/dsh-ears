@@ -22,7 +22,7 @@ https://github.com/iBobby-DSH-Plugins/dsh-ears.git
 
 ## 两种输入方式
 
-- **实时转写**　点击输入框波形按钮或按 `Ctrl+Shift+Space` 开始和停止。
+- **实时转写**　点击输入框波形按钮或按 `Ctrl+Shift+Space` 开始和停止。多个会话并排时，先聚焦目标输入框。
 - **录完转写**　在「插件 → 语音输入」启用原生听写，选择 Qwen3-ASR MLX。
 
 识别在本机执行。已用模拟麦克风测试，尚未验证物理麦克风。[使用与设置](https://github.com/iBobby-DSH-Plugins/dsh-ears/blob/master/docs/usage.zh.md)
