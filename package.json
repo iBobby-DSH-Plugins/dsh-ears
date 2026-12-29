@@ -74,7 +74,7 @@
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-primitives",
         "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-ui-settings"
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
       ]
     }
   },
@@ -100,7 +100,7 @@
     "@deepseek-ai/dsh-client-ui-conversation": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
     "@deepseek-ai/dsh-settings": "0.4.0-rc.1",
     "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
@@ -118,7 +118,7 @@
     "@deepseek-ai/dsh-client-ui-conversation": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.4.0-rc.1",
     "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
     "@deepseek-ai/dsh-settings": "0.4.0-rc.1",
     "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",

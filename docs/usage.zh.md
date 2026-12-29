@@ -2,7 +2,7 @@
 
 [English](usage.en.md) · [安装](../README.md)
 
-本地 Qwen3-ASR MLX 需要 Apple Silicon macOS 和可发现的 Python 3.10+。在设置 → 语音识别 → 识别中选择 `1.7b-8bit`（默认）或 `0.6b-8bit`，点击安装 / 下载。首次安装需要访问 PyPI 和 Hugging Face。Host 管理独立环境及允许的模型权重；推理在本地执行，无需单独服务器或监听端口。运行时环境与权重存放在 DSH 主目录下的插件数据目录（默认 `~/.dsh/plugin/data/ears`，配置了 DSH 主目录时随主目录迁移），设置里的「删除权重」可单独回收。
+本地 Qwen3-ASR MLX 需要 Apple Silicon macOS 和可发现的 Python 3.10+。在插件 → 我的 → 本地语音输入 → 设置 → 识别中选择 `1.7b-8bit`（默认）或 `0.6b-8bit`，点击安装 / 下载。首次安装需要访问 PyPI 和 Hugging Face。Host 管理独立环境及允许的模型权重；推理在本地执行，无需单独服务器或监听端口。运行时环境与权重存放在 DSH 主目录下的插件数据目录（默认 `~/.dsh/plugin/data/ears`，配置了 DSH 主目录时随主目录迁移），设置里的「删除权重」可单独回收。
 
 ## 实时输入与原生听写
 

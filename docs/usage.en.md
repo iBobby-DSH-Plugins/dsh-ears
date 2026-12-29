@@ -2,7 +2,7 @@
 
 [中文](usage.zh.md) · [Installation](../README.en.md)
 
-Use local Qwen3-ASR MLX on Apple Silicon macOS with discoverable Python 3.10+. In settings → Speech recognition → Recognition, choose `1.7b-8bit` (default) or `0.6b-8bit`, then Install / download. Initial setup needs PyPI and Hugging Face access. The Host manages an isolated environment and allowlisted model weights; inference runs locally with no separate server or listening port. The environment and weights live in the plugin data directory under the DSH home (default `~/.dsh/plugin/data/ears`, following a configured DSH home); the settings "delete weights" control reclaims them.
+Use local Qwen3-ASR MLX on Apple Silicon macOS with discoverable Python 3.10+. In Plugins → My Plugins → Local Dictation → Settings → Recognition, choose `1.7b-8bit` (default) or `0.6b-8bit`, then Install / download. Initial setup needs PyPI and Hugging Face access. The Host manages an isolated environment and allowlisted model weights; inference runs locally with no separate server or listening port. The environment and weights live in the plugin data directory under the DSH home (default `~/.dsh/plugin/data/ears`, following a configured DSH home); the settings "delete weights" control reclaims them.
 
 ## Live input and native dictation
 

@@ -16,7 +16,7 @@ In DSH Desktop, open Plugins → Add plugin → Git repository and paste this UR
 https://github.com/iBobby-DSH-Plugins/dsh-ears.git
 ```
 
-Install the Qwen3-ASR MLX runtime and model under Recognition in plugin settings. Initial downloads require PyPI and Hugging Face.
+Install the Qwen3-ASR MLX runtime and model under Plugins → My Plugins → Local Dictation → Settings → Recognition. Initial downloads require PyPI and Hugging Face.
 
 ![Shortcut, sounds and recording limit](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-ears/master/docs/images/voice-shortcut.webp)
 

@@ -2,7 +2,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { ConversationSlotProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import { TYPERT_REMOTE } from '../remote.js'
 import { MicrophoneButton } from './MicrophoneButton.js'
 import { VoiceRecognitionBar } from './VoiceRecognitionBar.js'
@@ -79,18 +79,14 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
       )
     )
 
-    remoteCtx.slots.inject('settings.section', () => {
-      const sectionLabel = (): string => earsT('title')
-      const registerSection = () => remoteCtx.slots.register(
+    remoteCtx.slots.inject('plugins.bundle.config', () =>
+      remoteCtx.slots.register(
         {
-          name: 'settings.section',
-          id: 'dsh-ears',
-          order: 1010,
-          label: sectionLabel(),
+          name: 'plugins.bundle.config',
+          key: 'dsh-ears',
+          locale: LOCALE_NAMESPACE,
           inject: () => ({
-            hooks: {
-              earsCard: settingsController.getCardStore(),
-            },
+            hooks: { earsCard: settingsController.getCardStore() },
             earsT,
             remote: earsRemote,
             ...settingsController.actions()
@@ -98,26 +94,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
         },
         EarsSettingsSection
       )
-      let disposeSection = registerSection()
-      let lastLabel = sectionLabel()
-      let disposed = false
-      const syncSectionLabel = () => {
-        const nextLabel = sectionLabel()
-        if (disposed || nextLabel === lastLabel) return
-        lastLabel = nextLabel
-        queueMicrotask(() => {
-          if (disposed) return
-          disposeSection()
-          disposeSection = registerSection()
-        })
-      }
-      const unsubscribeLocale = remoteCtx.locale.subscribe(syncSectionLabel)
-      return () => {
-        disposed = true
-        unsubscribeLocale()
-        disposeSection()
-      }
-    })
+    )
   })
 
   return async () => {

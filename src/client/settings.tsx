@@ -47,11 +47,7 @@ export function EarsSettingsSection(props: EarsSettingsSectionProps): ReactNode 
     { id: 'about', label: t('groupAbout') }
   ]
   return (
-    <section className={styles.section}>
-      <div>
-        <h2 className={styles.title}>{t('title')}</h2>
-        <p className={styles.intro}>{t('description')}</p>
-      </div>
+    <section className={styles.section} aria-label={t('title')}>
       {state.recoveredSettingsFields?.length > 0 ? <p className={styles.notice} role="alert">{t('recoveredSettings')}</p> : null}
       {state.loadFailed ? <p className={styles.notice} role="alert">{t('loadFailed')}</p> : !state.loaded ? null : !state.writable ? <p className={styles.notice}>{t('readOnly')}</p> : state.failed ? <p className={`${styles.notice} ${styles.noticeError}`} role="alert">{t('saveFailed')}</p> : null}
       <SegmentedControl id={tabsId} label={t('tabs')} value={activeTab} onChange={setActiveTab}

@@ -16,7 +16,7 @@
 https://github.com/iBobby-DSH-Plugins/dsh-ears.git
 ```
 
-在「设置 → 语音识别 → 识别」中安装 Qwen3-ASR MLX 环境和模型。首次下载需要连接 PyPI 和 Hugging Face。
+在「插件 → 我的 → 本地语音输入 → 设置 → 识别」中安装 Qwen3-ASR MLX 环境和模型。首次下载需要连接 PyPI 和 Hugging Face。
 
 ![本地听写快捷键、提示音和录音上限](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-ears/master/docs/images/voice-shortcut.webp)
 

@@ -1,23 +1,10 @@
 .section {
-  max-width: 720px;
+  container-type: inline-size;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
   color: var(--dsw-alias-label-primary);
-}
-
-.title {
-  margin: 0;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
-}
-
-.intro {
-  margin: 4px 0 0;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--dsw-alias-label-tertiary);
 }
 
 .notice {
@@ -38,15 +25,14 @@
 
 .panel {
   min-width: 0;
-  padding-top: 4px;
 }
 
 .row {
   border-bottom: 1px solid var(--dsw-alias-border-l2);
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
+  gap: 16px;
+  padding: 12px 0;
   display: flex;
 }
 
@@ -65,12 +51,7 @@
   flex: 1;
   gap: 4px;
   min-width: 0;
-  padding-right: 16px;
   display: flex;
-}
-
-.rowWide .rowText {
-  padding-right: 0;
 }
 
 .rowControl {
@@ -138,9 +119,9 @@
 
 .rowTitle {
   color: var(--dsw-alias-label-primary);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .rowDesc {
@@ -155,18 +136,18 @@
 }
 
 .selector {
-  background: var(--dsw-alias-bg-module-platform);
+  background: var(--dsw-alias-bg-layer-3);
   height: 36px;
   font: inherit;
   color: var(--dsw-alias-label-primary);
   cursor: pointer;
-  border: none;
-  border-radius: 18px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 14px;
-  font-size: 14px;
+  padding: 0 12px;
+  font-size: 13px;
   line-height: 22px;
   display: inline-flex;
   flex: none;
@@ -200,13 +181,13 @@
 .textInput {
   box-sizing: border-box;
   width: 240px;
-  height: 32px;
-  border: 1px solid var(--dsw-alias-border-l2);
-  border-radius: 8px;
-  background: var(--dsw-alias-bg-layer-1);
+  height: 36px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-3);
   color: var(--dsw-alias-label-primary);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 22px;
   padding: 0 10px;
   flex: none;
@@ -442,19 +423,16 @@
   color: var(--dsw-alias-state-error-primary);
 }
 
-@media (max-width: 580px) {
+@container (max-width: 480px) {
   .row {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
   }
 
-  .rowText {
-    padding-right: 0;
-  }
-
   .rowControl {
-    justify-content: stretch;
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .selector,

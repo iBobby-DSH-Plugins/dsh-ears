@@ -16,13 +16,13 @@ These ADRs preserve upstream design and release history. The status index record
 | D-008 | Language and public quality | Accepted. Public landing page is Chinese-first. |
 | D-009 | Release safety | Accepted. First public release authorized 2026-08-19. Later push/publish/visibility still need explicit approval. |
 | D-010 | Codex-style microphone | Revised by D-027. Native dictation owns the microphone and the waveform button starts live Qwen input. |
-| D-011 | Plugins-page card | **Superseded by D-017.** Live surface is `settings.section`. |
+| D-011 | Plugins-page card | **Superseded by D-017.** See the current surface in [Architecture](architecture.md). |
 | D-012 | Theme and composer order | Accepted |
 | D-013 | Remote invocation scope | Accepted |
 | D-014 | Final ASR backends | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-015 | Emotion deferred | Accepted |
 | D-016 | License and repository | Historical upstream identity. MIT and attribution remain; current fork is `iBobby-DSH-Plugins/dsh-ears`. |
-| D-017 | Dedicated settings page | Accepted (live) |
+| D-017 | Dedicated settings page | Superseded by the [plugin settings tab](architecture.md) |
 | D-018 | Recording-settings snapshot | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-019 | Whisper cache integrity | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
 | D-020 | Whisper robustness | Superseded for removed backends/polishing; retained Qwen/general behavior follows architecture.md. |
