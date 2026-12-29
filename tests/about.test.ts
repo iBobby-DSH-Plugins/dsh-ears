@@ -16,7 +16,7 @@ describe('installed about info', () => {
     const about = readInstalledAboutInfo()
     expect(about.repository).toBe(PLUGIN_REPOSITORY_URL)
     expect(about.repositorySlug).toBe(PLUGIN_REPOSITORY_SLUG)
-    expect(about.version).toBe('0.5.2')
+    expect(about.version).toBe('0.5.3')
     expect(about.license).toBe('MITNC-1.0 (iBobby) / MIT (upstream)')
     expect(about.dshCompatibility).toBe('0.4.0-rc.1')
     expect(about).not.toHaveProperty('updateCommand')

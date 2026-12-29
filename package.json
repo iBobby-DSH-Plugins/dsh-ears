@@ -1,6 +1,6 @@
 {
   "name": "dsh-ears",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Local Qwen3-ASR MLX voice input for DeepSeek Harness: microphone to editable draft and manual send",
   "icon": "./assets/icon.svg",
   "license": "SEE LICENSE IN LICENSE",

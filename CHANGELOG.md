@@ -2,6 +2,10 @@
 
 All notable changes to dsh-ears are recorded here.
 
+## [0.5.3] - 2026-12-29
+
+Move speech recognition preferences into plugin settings and route recording shortcuts to a single composer.
+
 ## [0.5.2] - 2026-12-26
 
 Target DSH 0.4.0-rc.1 with Cordis 4.3.0 and Schemastery 3.21.0.
