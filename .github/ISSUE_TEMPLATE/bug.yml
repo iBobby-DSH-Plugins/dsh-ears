@@ -49,7 +49,7 @@ body:
     attributes:
       label: DeepSeek Harness
       options:
-        - 0.4.0-rc.1
+        - 0.4.0-rc.2
         - Other (say which in notes)
     validations:
       required: true
@@ -59,7 +59,7 @@ body:
     attributes:
       label: dsh-ears version
       description: Settings → About, or `from source`.
-      placeholder: 0.5.3
+      placeholder: 0.5.4
     validations:
       required: true
 

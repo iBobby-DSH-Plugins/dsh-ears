@@ -4,7 +4,7 @@
 
 在 Apple Silicon Mac 上本地转写语音，先检查草稿，再手动发送。
 
-已验证 DSH 0.4.0-rc.1 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。 Apple Silicon macOS · Python 3.10+
+已验证 DSH 0.4.0-rc.2 的源码、自动化检查及隔离 Web 加载，尚未完成 Desktop 实测。 Apple Silicon macOS · Python 3.10+
 
 插件声明的 Node.js 版本范围 `^24.22.3 || >=26.13.1`
 

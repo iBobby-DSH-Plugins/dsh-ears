@@ -2,6 +2,10 @@
 
 All notable changes to dsh-ears are recorded here.
 
+## [0.5.4] - 2026-12-30
+
+Target DSH 0.4.0-rc.2 and update the runtime compatibility label and installation checks.
+
 ## [0.5.3] - 2026-12-29
 
 Move speech recognition preferences into plugin settings and route recording shortcuts to a single composer.

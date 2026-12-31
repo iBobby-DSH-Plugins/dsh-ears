@@ -10,7 +10,7 @@ import { realpath } from 'node:fs/promises'
 import { verifyPackage } from './verify-package.mjs'
 
 export const DSH_SMOKE_TARGETS = Object.freeze([
-  '0.4.0-rc.1'
+  '0.4.0-rc.2'
 ])
 
 /**
@@ -19,7 +19,7 @@ export const DSH_SMOKE_TARGETS = Object.freeze([
  * under test actually carries instead of one row pinned for every line.
  */
 const DSH_VENDOR_PINS = Object.freeze({
-  '0.4.0-rc.1': { cordis: '4.3.0', schemastery: '3.21.0' }
+  '0.4.0-rc.2': { cordis: '4.3.0', schemastery: '3.21.0' }
 })
 
 /** Fresh profile or a synthetic existing Qwen/general settings document. */
